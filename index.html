@@ -2701,13 +2701,29 @@
         });
 
         // 1. .zen-task içindeki etiketler arası (checkbox <-> text) HTML girinti boşluklarını kaldır
+        // Satırda yalnızca kutucuk ve yazı kalmalı: flex boşluğu (gap) yüzünden
+        // öndeki görünmez <br>/<font>/<span> artıkları bile satırı sağa iter
         rootEl.querySelectorAll('.zen-task').forEach((task) => {
+          const box = task.querySelector(':scope > .zen-checkbox');
+          const txt = task.querySelector(':scope > .zen-task-text');
+          if (!box || !txt) return;
+          const before = [];
+          const after = [];
+          let passedBox = false;
           Array.from(task.childNodes).forEach((ch) => {
-            if (ch.nodeType === 3 && PURE_WS_OR_INV_RE.test(ch.nodeValue)) {
-              ch.remove();
-              changed = true;
-            }
+            if (ch === box) { passedBox = true; return; }
+            if (ch === txt) return;
+            const hasContent =
+              !PURE_WS_OR_INV_RE.test(ch.textContent || '') ||
+              ch.nodeName === 'IMG' ||
+              !!ch.querySelector?.('img, .zen-file-chip, .zen-media-wrap');
+            if (hasContent) (passedBox ? after : before).push(ch);
+            else ch.remove();
+            changed = true;
           });
+          // Gerçek yazı varsa silme, yazı alanına taşı
+          txt.prepend(...before);
+          txt.append(...after);
         });
 
         // 2. Görünmez karakterleri (\u200B-\u200F, \u2060, \uFEFF) temizle
