@@ -3932,6 +3932,7 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
 
         editor.innerHTML = note.content || '';
         savedRange = null;
+        setActiveFontPill('sfpro');
         // Önce kod kutularını ve medyayı yükle, sonra satır başı hayalet boşlukları temizle
         await hydrateMediaAssets();
         hydrateCodeBlocks();
@@ -3951,6 +3952,7 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
         updateEditorMeta();
         renderSidebar();
         resetHistory();
+        clearAutoCaret();
         setSaveStatus('saved');
       }
 
@@ -4595,6 +4597,45 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
         });
       }
 
+      // Alttaki font menüsü imlecin (veya seçimin) bulunduğu yazının fontunu göstersin
+      function fontKeyForNode(node) {
+        const firstName = (stack) => stack.split(',')[0].replace(/["']/g, '').trim();
+        let el = node.nodeType === 3 ? node.parentElement : node;
+        while (el && el !== editor) {
+          if (el.dataset?.fontKey) return el.dataset.fontKey;
+          if (el.style?.fontFamily) {
+            const name = firstName(el.style.fontFamily);
+            const hit = Object.keys(FONT_OPTIONS).find((k) => firstName(FONT_OPTIONS[k]) === name);
+            if (hit) return hit;
+          }
+          el = el.parentElement;
+        }
+        return 'sfpro'; // özel font verilmemiş yazı
+      }
+
+      function setActiveFontPill(key) {
+        document.querySelectorAll('.font-pill').forEach((p) => p.classList.toggle('is-active', p.dataset.font === key));
+      }
+
+      function syncFontPills() {
+        const sel = window.getSelection();
+        if (!sel || !sel.rangeCount) return;
+        const range = sel.getRangeAt(0);
+        const keys = new Set();
+        if (!range.collapsed) {
+          const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT);
+          let t = walker.nextNode();
+          while (t) {
+            const hit = intersectRangeWithTextNode(range, t);
+            if (hit && !PURE_WS_OR_INV_RE.test(t.nodeValue.slice(hit.start, hit.end))) keys.add(fontKeyForNode(t));
+            t = walker.nextNode();
+          }
+        }
+        if (!keys.size) keys.add(fontKeyForNode(range.startContainer));
+        // Seçimde birden fazla font varsa hiçbirini işaretleme
+        setActiveFontPill(keys.size === 1 ? [...keys][0] : null);
+      }
+
       function applyFontFamily(fontKey) {
         const stack = FONT_OPTIONS[fontKey];
         if (!stack) return;
@@ -4604,9 +4645,7 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
           span.dataset.fontKey = fontKey;
           return span;
         });
-        if (ok) {
-          document.querySelectorAll('.font-pill').forEach((p) => p.classList.toggle('is-active', p.dataset.font === fontKey));
-        }
+        if (ok) syncFontPills();
       }
 
       function applyTextColor(hex) {
@@ -4655,6 +4694,37 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
         saveSelection();
         pushHistory(true);
         scheduleSave();
+      }
+
+      // İmleç hiçbir zaman madde kutusunun önüne düşmesin (yazılan şey satırı sağa itiyordu)
+      function keepCaretOutOfCheckbox() {
+        const sel = window.getSelection();
+        if (!sel || !sel.rangeCount || !sel.isCollapsed) return;
+        let node = sel.anchorNode;
+        const offset = sel.anchorOffset;
+        if (!node || !editor.contains(node)) return;
+        if (node === editor) {
+          node = editor.childNodes[offset];
+          if (!node?.classList?.contains('zen-task')) return;
+        }
+        const el = node.nodeType === 3 ? node.parentElement : node;
+        const task = el?.closest?.('.zen-task');
+        const txt = task?.querySelector(':scope > .zen-task-text');
+        if (!txt || txt.contains(node)) return;
+        const afterText = node === task && offset > Array.prototype.indexOf.call(task.childNodes, txt);
+        const range = document.createRange();
+        range.selectNodeContents(txt);
+        range.collapse(!afterText);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+
+      // Not açılırken imleç kendiliğinden bir yere konmasın; kullanıcı tıkladığı yerden başlasın
+      function clearAutoCaret() {
+        if (document.activeElement === editor) editor.blur();
+        const sel = window.getSelection();
+        if (sel && sel.anchorNode && editor.contains(sel.anchorNode)) sel.removeAllRanges();
+        savedRange = null;
       }
 
       function placeCaretInElement(el, toEnd = false) {
@@ -6339,9 +6409,15 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
           }
         });
 
+        editor.addEventListener('beforeinput', keepCaretOutOfCheckbox);
+        window.addEventListener('pageshow', () => setTimeout(clearAutoCaret, 0));
+
         // Boş bırakılan marklama kutusu imleç ayrılınca temizlensin
         document.addEventListener('selectionchange', () => {
-          if (isSelectionInsideEditor()) settlePendingInline();
+          if (!isSelectionInsideEditor()) return;
+          keepCaretOutOfCheckbox();
+          settlePendingInline();
+          syncFontPills();
         });
 
         // Başlık
@@ -6696,6 +6772,21 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
           if (!task) return;
 
           const txt = task.querySelector('.zen-task-text');
+
+          // Satır başında sol ok: kutunun önüne değil, üst satırın sonuna git
+          if (e.key === 'ArrowLeft' && !e.shiftKey && !e.ctrlKey && !e.metaKey && sel.isCollapsed && txt.contains(node)) {
+            const head = document.createRange();
+            head.setStart(txt, 0);
+            head.setEnd(node, sel.anchorOffset);
+            if (!head.toString().replace(INVISIBLE_CHARS_RE, '')) {
+              e.preventDefault();
+              const prev = task.previousElementSibling;
+              const target = prev?.querySelector(':scope > .zen-task-text') || (prev?.matches('p, h1, h2, h3, blockquote') ? prev : null);
+              if (target) placeCaretInElement(target, true);
+              return;
+            }
+          }
+
           if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
             if ((txt.textContent || '').trim() === '') {
