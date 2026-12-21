@@ -368,6 +368,12 @@
     #editor mark:empty {
       display: none;
     }
+    /* Henüz yazı yazılmamış marklama/font kutusu satır başında boşluk yapmasın */
+    #editor .zen-pending-inline {
+      background: transparent !important;
+      padding: 0 !important;
+    }
+    #editor mark:has(> :only-child > br:only-child),
     #editor mark:has(> br:only-child) {
       background: transparent !important;
       padding: 0 !important;
@@ -4410,6 +4416,7 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
         if (range.collapsed) {
           const el = createWrapperFn();
           el.innerHTML = '&#8203;';
+          el.classList.add('zen-pending-inline');
           range.insertNode(el);
           const nr = document.createRange();
           nr.setStart(el.firstChild, 1);
@@ -4496,6 +4503,13 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
           const frag = range.extractContents();
           const el = createWrapperFn();
           el.appendChild(frag);
+          // Yeni font seçildiyse içeride kalan eski fontlar onu ezmesin
+          if (el.dataset.fontKey) {
+            el.querySelectorAll('[data-font-key]').forEach((old) => {
+              old.style.fontFamily = '';
+              delete old.dataset.fontKey;
+            });
+          }
           range.insertNode(el);
           const nr = document.createRange();
           nr.selectNodeContents(el);
@@ -4508,6 +4522,52 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
         pushHistory(true);
         scheduleSave();
         return true;
+      }
+
+      // Yazı gelince kutuyu görünür yap; boş bırakılıp imleç ayrılırsa kutuyu sil
+      function settlePendingInline() {
+        const sel = window.getSelection();
+        const caret = sel && sel.rangeCount ? sel.getRangeAt(0).startContainer : null;
+        editor.querySelectorAll('.zen-pending-inline').forEach((el) => {
+          const hasText = (el.textContent || '').replace(INVISIBLE_CHARS_RE, '').length > 0;
+          if (hasText || el.querySelector('img, .zen-file-chip, .zen-media-wrap')) {
+            el.classList.remove('zen-pending-inline');
+            if (!el.getAttribute('class')) el.removeAttribute('class');
+          } else if (caret && !el.contains(caret)) {
+            const parent = el.parentNode;
+            el.remove();
+            if (parent !== editor && !parent.childNodes.length) parent.appendChild(document.createElement('br'));
+          }
+        });
+      }
+
+      // Enter / Shift+Enter sonrası yeni satırın başına taşınan boşluğu hemen sil
+      function trimSpaceAtNewLine(inputType) {
+        const sel = window.getSelection();
+        if (!sel || !sel.rangeCount || !sel.isCollapsed) return;
+        const { startContainer, startOffset } = sel.getRangeAt(0);
+        let target = null;
+
+        if (inputType === 'insertParagraph') {
+          const blk = getClosestBlockInEditor(startContainer);
+          if (blk === editor || !stripLeadingFromContainer(blk, editor, true, false)) return;
+          // Boşluk silindiyse imleci satır başında tut
+          if (!blk.childNodes.length) blk.appendChild(document.createElement('br'));
+          target = document.createTreeWalker(blk, NodeFilter.SHOW_TEXT).nextNode() || blk;
+        } else {
+          const node = startContainer.nodeType === 3 ? startContainer : startContainer.childNodes[startOffset];
+          if (!node || node.nodeType !== 3 || (startContainer === node && startOffset !== 0)) return;
+          const cleaned = node.nodeValue.replace(/^[ \u00A0]+/, '');
+          if (cleaned === node.nodeValue || !cleaned) return;
+          node.nodeValue = cleaned;
+          target = node;
+        }
+
+        const range = document.createRange();
+        range.setStart(target, 0);
+        range.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(range);
       }
 
       function applySmallText() {
@@ -6263,6 +6323,11 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
           }
         });
 
+        // Boş bırakılan marklama kutusu imleç ayrılınca temizlensin
+        document.addEventListener('selectionchange', () => {
+          if (isSelectionInsideEditor()) settlePendingInline();
+        });
+
         // Başlık
         noteTitle.addEventListener('input', () => {
           autoResizeTitle();
@@ -6304,6 +6369,8 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
         // Editör içi olaylar (kod kutusu içi olaylar kendi dinleyicilerinde işlenir)
         editor.addEventListener('input', (e) => {
           if (e.target.closest?.('.zen-code-block')) return;
+          if (e.inputType === 'insertParagraph' || e.inputType === 'insertLineBreak') trimSpaceAtNewLine(e.inputType);
+          settlePendingInline();
           syncEditorEmptyState();
           updateEditorMeta();
           saveSelection();
@@ -6691,7 +6758,11 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
         });
 
         $('clearFormatBtn').addEventListener('mousedown', (e) => e.preventDefault());
-        $('clearFormatBtn').addEventListener('click', () => execFormat('removeFormat'));
+        $('clearFormatBtn').addEventListener('click', () => {
+          execFormat('removeFormat');
+          removeHighlightAtSelection();
+          updateEditorMeta();
+        });
 
         $('resetTextColorBtn').addEventListener('mousedown', (e) => e.preventDefault());
         $('resetTextColorBtn').addEventListener('click', () => {
