@@ -364,6 +364,15 @@
       color: #f7e396;
       background: rgba(247, 227, 150, 0.28);
     }
+    /* Boş kalmış veya yalnızca satır sonu (<br>) barındıran marklama kutucuğu görünmez */
+    #editor mark:empty {
+      display: none;
+    }
+    #editor mark:has(> br:only-child) {
+      background: transparent !important;
+      padding: 0 !important;
+      color: inherit !important;
+    }
 
     /* Bağlantılar — tek tıkla açılır */
     #editor a {
@@ -1366,7 +1375,7 @@
       scrollbar-width: none;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.inset-4{inset:1rem}.bottom-1\.5{bottom:0.375rem}.bottom-5{bottom:1.25rem}.left-0{left:0px}.left-3{left:0.75rem}.right-0{right:0px}.right-5{right:1.25rem}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[11\]{z-index:11}.z-\[12\]{z-index:12}.z-\[35\]{z-index:35}.z-\[36\]{z-index:36}.z-\[60\]{z-index:60}.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.ml-1{margin-left:0.25rem}.mr-1{margin-right:0.25rem}.mr-2{margin-right:0.5rem}.mr-auto{margin-right:auto}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-2\.5{margin-top:0.625rem}.mt-5{margin-top:1.25rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-14{height:3.5rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[340px\]{height:340px}.h-\[3px\]{height:3px}.h-full{height:100%}.h-px{height:1px}.h-2{height:0.5rem}.max-h-\[90vh\]{max-height:90vh}.w-14{width:3.5rem}.w-2\.5{width:0.625rem}.w-24{width:6rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-\[206px\]{width:206px}.w-\[216px\]{width:216px}.w-\[224px\]{width:224px}.w-\[248px\]{width:248px}.w-\[272px\]{width:272px}.w-\[292px\]{width:292px}.w-full{width:100%}.w-px{width:1px}.w-2{width:0.5rem}.min-w-0{min-width:0px}.max-w-\[185px\]{max-width:185px}.max-w-\[320px\]{max-width:320px}.max-w-\[360px\]{max-width:360px}.max-w-\[400px\]{max-width:400px}.max-w-\[460px\]{max-width:460px}.max-w-\[760px\]{max-width:760px}.max-w-\[780px\]{max-width:780px}.max-w-full{max-width:100%}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-crosshair{cursor:crosshair}.cursor-default{cursor:default}.cursor-pointer{cursor:pointer}.cursor-zoom-out{cursor:zoom-out}.touch-none{touch-action:none}.select-none{-webkit-user-select:none;user-select:none}.select-text{-webkit-user-select:text;user-select:text}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-\[10px\]{border-radius:10px}.rounded-\[18px\]{border-radius:18px}.rounded-\[20px\]{border-radius:20px}.rounded-\[24px\]{border-radius:24px}.rounded-\[26px\]{border-radius:26px}.rounded-\[28px\]{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#ffb800\]\/55{border-color:rgb(255 184 0 / 0.55)}.border-transparent{border-color:transparent}.border-white\/\[0\.065\]{border-color:rgb(255 255 255 / 0.065)}.border-white\/\[0\.06\]{border-color:rgb(255 255 255 / 0.06)}.border-white\/\[0\.07\]{border-color:rgb(255 255 255 / 0.07)}.border-white\/\[0\.08\]{border-color:rgb(255 255 255 / 0.08)}.bg-\[\#0e0e12\]{--tw-bg-opacity:1;background-color:rgb(14 14 18 / var(--tw-bg-opacity, 1))}.bg-\[\#0e0e12\]\/90{background-color:rgb(14 14 18 / 0.9)}.bg-\[\#111116\]{--tw-bg-opacity:1;background-color:rgb(17 17 22 / var(--tw-bg-opacity, 1))}.bg-\[\#121218\]{--tw-bg-opacity:1;background-color:rgb(18 18 24 / var(--tw-bg-opacity, 1))}.bg-\[\#a7e4ce\]{--tw-bg-opacity:1;background-color:rgb(167 228 206 / var(--tw-bg-opacity, 1))}.bg-\[\#cfc2f5\]{--tw-bg-opacity:1;background-color:rgb(207 194 245 / var(--tw-bg-opacity, 1))}.bg-\[\#f5a8b8\]{--tw-bg-opacity:1;background-color:rgb(245 168 184 / var(--tw-bg-opacity, 1))}.bg-\[\#f5a8b8\]\/\[0\.12\]{background-color:rgb(245 168 184 / 0.12)}.bg-\[\#f5b7c7\]{--tw-bg-opacity:1;background-color:rgb(245 183 199 / var(--tw-bg-opacity, 1))}.bg-\[\#f7e396\]{--tw-bg-opacity:1;background-color:rgb(247 227 150 / var(--tw-bg-opacity, 1))}.bg-\[\#ffb800\]{--tw-bg-opacity:1;background-color:rgb(255 184 0 / var(--tw-bg-opacity, 1))}.bg-\[\#ffb800\]\/15{background-color:rgb(255 184 0 / 0.15)}.bg-black\/55{background-color:rgb(0 0 0 / 0.55)}.bg-black\/\[0\.68\]{background-color:rgb(0 0 0 / 0.68)}.bg-black\/\[0\.72\]{background-color:rgb(0 0 0 / 0.72)}.bg-black\/\[0\.88\]{background-color:rgb(0 0 0 / 0.88)}.bg-white\/\[0\.04\]{background-color:rgb(255 255 255 / 0.04)}.bg-white\/\[0\.05\]{background-color:rgb(255 255 255 / 0.05)}.bg-white\/\[0\.06\]{background-color:rgb(255 255 255 / 0.06)}.bg-white\/\[0\.07\]{background-color:rgb(255 255 255 / 0.07)}.bg-white\/\[0\.08\]{background-color:rgb(255 255 255 / 0.08)}.bg-white\/\[0\.12\]{background-color:rgb(255 255 255 / 0.12)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pb-3{padding-bottom:0.75rem}.pl-1{padding-left:0.25rem}.pl-3{padding-left:0.75rem}.pl-9{padding-left:2.25rem}.pr-1\.5{padding-right:0.375rem}.pr-3{padding-right:0.75rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pl-4{padding-left:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-\[12\.5px\]{font-size:12.5px}.text-\[12px\]{font-size:12px}.text-\[13\.5px\]{font-size:13.5px}.text-\[13px\]{font-size:13px}.text-\[14\.5px\]{font-size:14.5px}.text-\[14px\]{font-size:14px}.text-\[15\.5px\]{font-size:15.5px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[17px\]{font-size:17px}.text-\[18px\]{font-size:18px}.text-\[10\.5px\]{font-size:10.5px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#0e0e12\]{--tw-text-opacity:1;color:rgb(14 14 18 / var(--tw-text-opacity, 1))}.text-\[\#a7e4ce\]{--tw-text-opacity:1;color:rgb(167 228 206 / var(--tw-text-opacity, 1))}.text-\[\#a8d4f5\]{--tw-text-opacity:1;color:rgb(168 212 245 / var(--tw-text-opacity, 1))}.text-\[\#cfc2f5\]{--tw-text-opacity:1;color:rgb(207 194 245 / var(--tw-text-opacity, 1))}.text-\[\#f2f2f7\]{--tw-text-opacity:1;color:rgb(242 242 247 / var(--tw-text-opacity, 1))}.text-\[\#f5a8b8\]{--tw-text-opacity:1;color:rgb(245 168 184 / var(--tw-text-opacity, 1))}.text-\[\#ffb800\]{--tw-text-opacity:1;color:rgb(255 184 0 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-zen-ink{--tw-text-opacity:1;color:rgb(242 242 247 / var(--tw-text-opacity, 1))}.text-zen-muted{--tw-text-opacity:1;color:rgb(155 155 170 / var(--tw-text-opacity, 1))}.text-zen-subtle{--tw-text-opacity:1;color:rgb(110 110 126 / var(--tw-text-opacity, 1))}.text-zen-subtle\/75{color:rgb(110 110 126 / 0.75)}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.underline-offset-4{text-underline-offset:4px}.placeholder-zen-subtle::placeholder{--tw-placeholder-opacity:1;color:rgb(110 110 126 / var(--tw-placeholder-opacity, 1))}.accent-\[\#ffb800\]{accent-color:#ffb800}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-white\/15{--tw-ring-color:rgb(255 255 255 / 0.15)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-\[\#f5a8b8\]\/15:hover{background-color:rgb(245 168 184 / 0.15)}.hover\:bg-\[\#f5a8b8\]\/20:hover{background-color:rgb(245 168 184 / 0.2)}.hover\:bg-\[\#f5a8b8\]\/\[0\.22\]:hover{background-color:rgb(245 168 184 / 0.22)}.hover\:bg-\[\#f8c1cd\]:hover{--tw-bg-opacity:1;background-color:rgb(248 193 205 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#ffb800\]:hover{--tw-bg-opacity:1;background-color:rgb(255 184 0 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#ffca38\]:hover{--tw-bg-opacity:1;background-color:rgb(255 202 56 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/\[0\.075\]:hover{background-color:rgb(255 255 255 / 0.075)}.hover\:bg-white\/\[0\.07\]:hover{background-color:rgb(255 255 255 / 0.07)}.hover\:bg-white\/\[0\.08\]:hover{background-color:rgb(255 255 255 / 0.08)}.hover\:bg-white\/\[0\.09\]:hover{background-color:rgb(255 255 255 / 0.09)}.hover\:bg-white\/\[0\.11\]:hover{background-color:rgb(255 255 255 / 0.11)}.hover\:bg-white\/\[0\.12\]:hover{background-color:rgb(255 255 255 / 0.12)}.hover\:bg-white\/\[0\.14\]:hover{background-color:rgb(255 255 255 / 0.14)}.hover\:text-\[\#0e0e12\]:hover{--tw-text-opacity:1;color:rgb(14 14 18 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-\[\#ffb800\]:focus{--tw-border-opacity:1;border-color:rgb(255 184 0 / var(--tw-border-opacity, 1))}.focus\:border-white\/\[0\.1\]:focus{border-color:rgb(255 255 255 / 0.1)}.focus\:bg-white\/\[0\.09\]:focus{background-color:rgb(255 255 255 / 0.09)}@media (min-width: 640px){.sm\:inline-block{display:inline-block}.sm\:h-\[400px\]{height:400px}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:p-5{padding:1.25rem}.sm\:px-10{padding-left:2.5rem;padding-right:2.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:absolute{position:absolute}.md\:hidden{display:none}}@media (min-width: 1024px){.lg\:px-16{padding-left:4rem;padding-right:4rem}}</style></head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.inset-4{inset:1rem}.bottom-1\.5{bottom:0.375rem}.bottom-5{bottom:1.25rem}.left-0{left:0px}.left-3{left:0.75rem}.right-0{right:0px}.right-5{right:1.25rem}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[11\]{z-index:11}.z-\[12\]{z-index:12}.z-\[35\]{z-index:35}.z-\[36\]{z-index:36}.z-\[60\]{z-index:60}.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.ml-1{margin-left:0.25rem}.mr-1{margin-right:0.25rem}.mr-2{margin-right:0.5rem}.mr-auto{margin-right:auto}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-2\.5{margin-top:0.625rem}.mt-5{margin-top:1.25rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-14{height:3.5rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[340px\]{height:340px}.h-\[3px\]{height:3px}.h-full{height:100%}.h-px{height:1px}.max-h-\[90vh\]{max-height:90vh}.w-14{width:3.5rem}.w-2\.5{width:0.625rem}.w-24{width:6rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-\[206px\]{width:206px}.w-\[216px\]{width:216px}.w-\[224px\]{width:224px}.w-\[248px\]{width:248px}.w-\[272px\]{width:272px}.w-\[292px\]{width:292px}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0px}.max-w-\[185px\]{max-width:185px}.max-w-\[320px\]{max-width:320px}.max-w-\[360px\]{max-width:360px}.max-w-\[400px\]{max-width:400px}.max-w-\[460px\]{max-width:460px}.max-w-\[760px\]{max-width:760px}.max-w-\[780px\]{max-width:780px}.max-w-full{max-width:100%}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-crosshair{cursor:crosshair}.cursor-default{cursor:default}.cursor-pointer{cursor:pointer}.cursor-zoom-out{cursor:zoom-out}.touch-none{touch-action:none}.select-none{-webkit-user-select:none;user-select:none}.select-text{-webkit-user-select:text;user-select:text}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-\[10px\]{border-radius:10px}.rounded-\[18px\]{border-radius:18px}.rounded-\[20px\]{border-radius:20px}.rounded-\[24px\]{border-radius:24px}.rounded-\[26px\]{border-radius:26px}.rounded-\[28px\]{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#ffb800\]\/55{border-color:rgb(255 184 0 / 0.55)}.border-transparent{border-color:transparent}.border-white\/\[0\.065\]{border-color:rgb(255 255 255 / 0.065)}.border-white\/\[0\.06\]{border-color:rgb(255 255 255 / 0.06)}.border-white\/\[0\.07\]{border-color:rgb(255 255 255 / 0.07)}.border-white\/\[0\.08\]{border-color:rgb(255 255 255 / 0.08)}.bg-\[\#0e0e12\]{--tw-bg-opacity:1;background-color:rgb(14 14 18 / var(--tw-bg-opacity, 1))}.bg-\[\#0e0e12\]\/90{background-color:rgb(14 14 18 / 0.9)}.bg-\[\#111116\]{--tw-bg-opacity:1;background-color:rgb(17 17 22 / var(--tw-bg-opacity, 1))}.bg-\[\#121218\]{--tw-bg-opacity:1;background-color:rgb(18 18 24 / var(--tw-bg-opacity, 1))}.bg-\[\#a7e4ce\]{--tw-bg-opacity:1;background-color:rgb(167 228 206 / var(--tw-bg-opacity, 1))}.bg-\[\#cfc2f5\]{--tw-bg-opacity:1;background-color:rgb(207 194 245 / var(--tw-bg-opacity, 1))}.bg-\[\#f5a8b8\]{--tw-bg-opacity:1;background-color:rgb(245 168 184 / var(--tw-bg-opacity, 1))}.bg-\[\#f5a8b8\]\/\[0\.12\]{background-color:rgb(245 168 184 / 0.12)}.bg-\[\#f5b7c7\]{--tw-bg-opacity:1;background-color:rgb(245 183 199 / var(--tw-bg-opacity, 1))}.bg-\[\#f7e396\]{--tw-bg-opacity:1;background-color:rgb(247 227 150 / var(--tw-bg-opacity, 1))}.bg-\[\#ffb800\]{--tw-bg-opacity:1;background-color:rgb(255 184 0 / var(--tw-bg-opacity, 1))}.bg-\[\#ffb800\]\/15{background-color:rgb(255 184 0 / 0.15)}.bg-black\/55{background-color:rgb(0 0 0 / 0.55)}.bg-black\/\[0\.68\]{background-color:rgb(0 0 0 / 0.68)}.bg-black\/\[0\.72\]{background-color:rgb(0 0 0 / 0.72)}.bg-black\/\[0\.88\]{background-color:rgb(0 0 0 / 0.88)}.bg-white\/\[0\.04\]{background-color:rgb(255 255 255 / 0.04)}.bg-white\/\[0\.05\]{background-color:rgb(255 255 255 / 0.05)}.bg-white\/\[0\.06\]{background-color:rgb(255 255 255 / 0.06)}.bg-white\/\[0\.07\]{background-color:rgb(255 255 255 / 0.07)}.bg-white\/\[0\.08\]{background-color:rgb(255 255 255 / 0.08)}.bg-white\/\[0\.12\]{background-color:rgb(255 255 255 / 0.12)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pb-3{padding-bottom:0.75rem}.pl-1{padding-left:0.25rem}.pl-3{padding-left:0.75rem}.pl-9{padding-left:2.25rem}.pr-1\.5{padding-right:0.375rem}.pr-3{padding-right:0.75rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pl-4{padding-left:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-\[12\.5px\]{font-size:12.5px}.text-\[12px\]{font-size:12px}.text-\[13\.5px\]{font-size:13.5px}.text-\[13px\]{font-size:13px}.text-\[14\.5px\]{font-size:14.5px}.text-\[14px\]{font-size:14px}.text-\[15\.5px\]{font-size:15.5px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[17px\]{font-size:17px}.text-\[18px\]{font-size:18px}.text-\[10\.5px\]{font-size:10.5px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#0e0e12\]{--tw-text-opacity:1;color:rgb(14 14 18 / var(--tw-text-opacity, 1))}.text-\[\#a7e4ce\]{--tw-text-opacity:1;color:rgb(167 228 206 / var(--tw-text-opacity, 1))}.text-\[\#a8d4f5\]{--tw-text-opacity:1;color:rgb(168 212 245 / var(--tw-text-opacity, 1))}.text-\[\#cfc2f5\]{--tw-text-opacity:1;color:rgb(207 194 245 / var(--tw-text-opacity, 1))}.text-\[\#f2f2f7\]{--tw-text-opacity:1;color:rgb(242 242 247 / var(--tw-text-opacity, 1))}.text-\[\#f5a8b8\]{--tw-text-opacity:1;color:rgb(245 168 184 / var(--tw-text-opacity, 1))}.text-\[\#ffb800\]{--tw-text-opacity:1;color:rgb(255 184 0 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-zen-ink{--tw-text-opacity:1;color:rgb(242 242 247 / var(--tw-text-opacity, 1))}.text-zen-muted{--tw-text-opacity:1;color:rgb(155 155 170 / var(--tw-text-opacity, 1))}.text-zen-subtle{--tw-text-opacity:1;color:rgb(110 110 126 / var(--tw-text-opacity, 1))}.text-zen-subtle\/75{color:rgb(110 110 126 / 0.75)}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.underline-offset-4{text-underline-offset:4px}.placeholder-zen-subtle::placeholder{--tw-placeholder-opacity:1;color:rgb(110 110 126 / var(--tw-placeholder-opacity, 1))}.accent-\[\#ffb800\]{accent-color:#ffb800}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-white\/15{--tw-ring-color:rgb(255 255 255 / 0.15)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-\[\#f5a8b8\]\/15:hover{background-color:rgb(245 168 184 / 0.15)}.hover\:bg-\[\#f5a8b8\]\/20:hover{background-color:rgb(245 168 184 / 0.2)}.hover\:bg-\[\#f5a8b8\]\/\[0\.22\]:hover{background-color:rgb(245 168 184 / 0.22)}.hover\:bg-\[\#f8c1cd\]:hover{--tw-bg-opacity:1;background-color:rgb(248 193 205 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#ffb800\]:hover{--tw-bg-opacity:1;background-color:rgb(255 184 0 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#ffca38\]:hover{--tw-bg-opacity:1;background-color:rgb(255 202 56 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/\[0\.075\]:hover{background-color:rgb(255 255 255 / 0.075)}.hover\:bg-white\/\[0\.07\]:hover{background-color:rgb(255 255 255 / 0.07)}.hover\:bg-white\/\[0\.08\]:hover{background-color:rgb(255 255 255 / 0.08)}.hover\:bg-white\/\[0\.09\]:hover{background-color:rgb(255 255 255 / 0.09)}.hover\:bg-white\/\[0\.11\]:hover{background-color:rgb(255 255 255 / 0.11)}.hover\:bg-white\/\[0\.12\]:hover{background-color:rgb(255 255 255 / 0.12)}.hover\:bg-white\/\[0\.14\]:hover{background-color:rgb(255 255 255 / 0.14)}.hover\:text-\[\#0e0e12\]:hover{--tw-text-opacity:1;color:rgb(14 14 18 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-\[\#ffb800\]:focus{--tw-border-opacity:1;border-color:rgb(255 184 0 / var(--tw-border-opacity, 1))}.focus\:border-white\/\[0\.1\]:focus{border-color:rgb(255 255 255 / 0.1)}.focus\:bg-white\/\[0\.09\]:focus{background-color:rgb(255 255 255 / 0.09)}@media (min-width: 640px){.sm\:inline-block{display:inline-block}.sm\:h-\[400px\]{height:400px}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:p-5{padding:1.25rem}.sm\:px-10{padding-left:2.5rem;padding-right:2.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:absolute{position:absolute}.md\:hidden{display:none}}@media (min-width: 1024px){.lg\:px-16{padding-left:4rem;padding-right:4rem}}</style></head>
 <body class="bg-[#0e0e12] text-[#f2f2f7] select-none">
 
   <div class="relative flex h-full w-full overflow-hidden">
@@ -1374,7 +1383,7 @@
     <!-- =================================================================
          SOL KENAR ÇUBUĞU (Minimal Not Listesi)
          ================================================================= -->
-    <aside id="sidebar" class="flex flex-col w-[272px] shrink-0 h-full bg-[#111116] border-r border-white/[0.065] overflow-hidden collapsed">
+    <aside id="sidebar" class="flex flex-col w-[272px] shrink-0 h-full bg-[#111116] border-r border-white/[0.065] overflow-hidden">
       <!-- Üst Marka & Yeni Not -->
       <div class="flex items-center justify-between px-4 pt-4 pb-3">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -1407,7 +1416,7 @@
               <svg class="w-3.5 h-3.5 text-[#ffb800] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3.5C7.67 3.5 7 4.17 7 5C7 5.83 7.67 6.5 8.5 6.5H8.8L8.1 11.4L6.1 13.05C5.72 13.36 5.5 13.83 5.5 14.32V14.5C5.5 15.19 6.06 15.75 6.75 15.75H10.95V19.65C10.95 20.23 11.42 20.7 12 20.7C12.58 20.7 13.05 20.23 13.05 19.65V15.75H17.25C17.94 15.75 18.5 15.19 18.5 14.5V14.32C18.5 13.83 18.28 13.36 17.9 13.05L15.9 11.4L15.2 6.5H15.5C16.33 6.5 17 5.83 17 5C17 4.17 16.33 3.5 15.5 3.5H8.5Z"></path></svg>
             </div>
             <div class="text-[12px] text-zen-subtle truncate pl-4">Bu alan tamamen sana özel ve yerel olarak tarayıcında saklanır. Alt kısımdaki sade çubuğu kullanarak notlarını yumuşak pastel kalemlerle vurgulayabilir, Rubik ya da Satoshi gibi farklı yazı tiplerine geçebilirsin.Sade, hızlı ve gözü yormayan bir düşünce defteri.Bağlantılara tek tıkla git, üzerine gelip düzenleYapışkan notları köşelerinden sürükleyip boyutlandırKod kutusu ekleyip sağ üstünden tek tıkla kopyalafunction selamla(isim) { return `Merhaba, ${isim}!`; }Kısayollar: Ctrl+Z / Ctrl+Y geri-ileri, Ctrl+K bağlantı, Ctrl+Alt+C kod kutusu, Ctrl+\ odak modu.</div>
-            <div class="text-[10.5px] text-zen-subtle/75 pl-4">21 Ara 15:09</div>
+            <div class="text-[10.5px] text-zen-subtle/75 pl-4">21 Ara 15:26</div>
           </button></div>
 
       <!-- Alt Depolama & Yedekleme -->
@@ -1486,7 +1495,7 @@
 
           <!-- Tarih & Ek Sayacı -->
           <div class="flex flex-wrap items-center gap-2.5 mt-1.5 mb-5 text-[12px] text-zen-subtle">
-            <span id="noteDateLabel">21 Ara 15:09</span>
+            <span id="noteDateLabel">21 Ara 15:26</span>
             <button id="attachCountBadge" type="button" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-white/[0.05] hover:bg-white/[0.09] text-zen-muted transition-colors cursor-pointer">
               <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M16.5 6.5L8.2 14.8C7.6 15.4 7.6 16.4 8.2 17C8.8 17.6 9.8 17.6 10.4 17L18.7 8.7C20.4 7 20.4 4.2 18.7 2.5C17 0.8 14.2 0.8 12.5 2.5L4.2 10.8C1.5 13.5 1.5 17.9 4.2 20.6C6.9 23.3 11.3 23.3 14 20.6L21.3 13.3C21.9 12.7 21.9 11.7 21.3 11.1C20.7 10.5 19.7 10.5 19.1 11.1L11.8 18.4C10.3 19.9 7.9 19.9 6.4 18.4C4.9 16.9 4.9 14.5 6.4 13L14.7 4.7C15.2 4.2 16 4.2 16.5 4.7C17 5.2 17 6 16.5 6.5Z"></path>
@@ -1499,7 +1508,7 @@
           <div id="attachmentsTray" class="hidden flex-wrap gap-2 mb-5"></div>
 
           <!-- Ana Zengin Metin Editörü -->
-          <div id="editor" contenteditable="true" spellcheck="true" data-empty="false" data-placeholder="Bir şeyler yazmaya başla, dosya veya görsel sürükle bırak…"><p>Bu alan tamamen sana özel ve <b>yerel olarak</b> tarayıcında saklanır. Alt kısımdaki sade çubuğu kullanarak notlarını <mark style="background: rgba(247, 227, 150, 0.28); color: #f7e396;">yumuşak pastel kalemlerle</mark> vurgulayabilir, <span style="font-family: 'Rubik', 'Inter', sans-serif;" data-font-key="rubik">Rubik</span> ya da <span style="font-family: 'Satoshi', 'Inter', sans-serif;" data-font-key="satoshi">Satoshi</span> gibi farklı yazı tiplerine geçebilirsin.</p><blockquote>Sade, hızlı ve gözü yormayan bir düşünce defteri.</blockquote><div class="zen-task" data-checked="true"><span class="zen-checkbox" contenteditable="false" role="checkbox" aria-checked="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.55 17.6C9.16 17.6 8.78 17.45 8.49 17.16L4.44 13.11C3.85 12.52 3.85 11.57 4.44 10.99C5.03 10.4 5.98 10.4 6.56 10.99L9.55 13.98L17.44 6.09C18.03 5.5 18.98 5.5 19.56 6.09C20.15 6.68 20.15 7.63 19.56 8.21L10.61 17.16C10.32 17.45 9.94 17.6 9.55 17.6Z"></path></svg></span><span class="zen-task-text">Bağlantılara tek tıkla git, üzerine gelip düzenle</span></div><div class="zen-task" data-checked="false"><span class="zen-checkbox" contenteditable="false" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.55 17.6C9.16 17.6 8.78 17.45 8.49 17.16L4.44 13.11C3.85 12.52 3.85 11.57 4.44 10.99C5.03 10.4 5.98 10.4 6.56 10.99L9.55 13.98L17.44 6.09C18.03 5.5 18.98 5.5 19.56 6.09C20.15 6.68 20.15 7.63 19.56 8.21L10.61 17.16C10.32 17.45 9.94 17.6 9.55 17.6Z"></path></svg></span><span class="zen-task-text">Yapışkan notları köşelerinden sürükleyip boyutlandır</span></div><div class="zen-task" data-checked="false"><span class="zen-checkbox" contenteditable="false" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.55 17.6C9.16 17.6 8.78 17.45 8.49 17.16L4.44 13.11C3.85 12.52 3.85 11.57 4.44 10.99C5.03 10.4 5.98 10.4 6.56 10.99L9.55 13.98L17.44 6.09C18.03 5.5 18.98 5.5 19.56 6.09C20.15 6.68 20.15 7.63 19.56 8.21L10.61 17.16C10.32 17.45 9.94 17.6 9.55 17.6Z"></path></svg></span><span class="zen-task-text">Kod kutusu ekleyip sağ üstünden tek tıkla kopyala</span></div><div class="zen-code-block" data-lang="javascript" contenteditable="false" data-hydrated="1"><div class="zen-code-header" contenteditable="false"><div class="zen-code-left"><div class="zen-code-dots" aria-hidden="true"><span style="background:#f5a8b8"></span><span style="background:#f7e396"></span><span style="background:#a7e4ce"></span></div><select class="zen-code-lang" aria-label="Kod dili"><option value="text">Metin</option><option value="html">HTML</option><option value="css">CSS</option><option value="javascript" selected="">JavaScript</option><option value="typescript">TypeScript</option><option value="python">Python</option><option value="json">JSON</option><option value="sql">SQL</option><option value="bash">Bash / Terminal</option><option value="c">C</option><option value="cpp">C++</option><option value="csharp">C#</option><option value="java">Java</option><option value="go">Go</option><option value="rust">Rust</option><option value="php">PHP</option><option value="swift">Swift</option><option value="kotlin">Kotlin</option><option value="yaml">YAML</option><option value="markdown">Markdown</option></select></div><div class="zen-code-actions"><button type="button" class="zen-code-copy-btn" title="Kodu kopyala"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3.5C7.07 3.5 5.5 5.07 5.5 7V15C5.5 16.93 7.07 18.5 9 18.5H15C16.93 18.5 18.5 16.93 18.5 15V7C18.5 5.07 16.93 3.5 15 3.5H9ZM8 7C8 6.45 8.45 6 9 6H15C15.55 6 16 6.45 16 7V15C16 15.55 15.55 16 15 16H9C8.45 16 8 15.55 8 15V7Z" fill-rule="evenodd"></path><path d="M3.5 8.5C3.5 7.95 3.95 7.5 4.5 7.5V16.5C4.5 18.43 6.07 20 8 20H14.5C14.5 20.55 14.05 21 13.5 21H7C5.07 21 3.5 19.43 3.5 17.5V8.5Z" opacity="0.6"></path></svg><span>Kopyala</span></button><button type="button" class="zen-code-del-btn" title="Kod kutusunu sil"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M6.4 6.4C6.95 5.85 7.84 5.85 8.38 6.4L12 10.02L15.62 6.4C16.16 5.85 17.05 5.85 17.6 6.4C18.15 6.95 18.15 7.84 17.6 8.38L13.98 12L17.6 15.62C18.15 16.16 18.15 17.05 17.6 17.6C17.05 18.15 16.16 18.15 15.62 17.6L12 13.98L8.38 17.6C7.84 18.15 6.95 18.15 6.4 17.6C5.85 17.05 5.85 16.16 6.4 15.62L10.02 12L6.4 8.38C5.85 7.84 5.85 6.95 6.4 6.4Z"></path></svg></button></div></div><div class="zen-code-body"><div class="zen-code-lines" aria-hidden="true" style="min-height: 92px;">1
+          <div id="editor" contenteditable="true" spellcheck="true" data-empty="false" data-placeholder="Bir şeyler yazmaya başla, dosya veya görsel sürükle bırak…"><p>Bu alan tamamen sana özel ve <b>yerel olarak</b> tarayıcında saklanır. Alt kısımdaki sade çubuğu kullanarak notlarını <mark style="background: rgba(247, 227, 150, 0.28); color: #f7e396;">yumuşak pastel kalemlerle</mark> vurgulayabilir, <span style="font-family: 'Rubik', 'Inter', sans-serif;" data-font-key="rubik">Rubik</span> ya da <span style="font-family: 'Satoshi', 'Inter', sans-serif;" data-font-key="satoshi">Satoshi</span> gibi farklı yazı tiplerine geçebilirsin.</p><blockquote>Sade, hızlı ve gözü yormayan bir düşünce defteri.</blockquote><div class="zen-task" data-checked="true"><span class="zen-checkbox" contenteditable="false" role="checkbox" aria-checked="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.55 17.6C9.16 17.6 8.78 17.45 8.49 17.16L4.44 13.11C3.85 12.52 3.85 11.57 4.44 10.99C5.03 10.4 5.98 10.4 6.56 10.99L9.55 13.98L17.44 6.09C18.03 5.5 18.98 5.5 19.56 6.09C20.15 6.68 20.15 7.63 19.56 8.21L10.61 17.16C10.32 17.45 9.94 17.6 9.55 17.6Z"></path></svg></span><span class="zen-task-text">Bağlantılara tek tıkla git, üzerine gelip düzenle</span></div><div class="zen-task" data-checked="false"><span class="zen-checkbox" contenteditable="false" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.55 17.6C9.16 17.6 8.78 17.45 8.49 17.16L4.44 13.11C3.85 12.52 3.85 11.57 4.44 10.99C5.03 10.4 5.98 10.4 6.56 10.99L9.55 13.98L17.44 6.09C18.03 5.5 18.98 5.5 19.56 6.09C20.15 6.68 20.15 7.63 19.56 8.21L10.61 17.16C10.32 17.45 9.94 17.6 9.55 17.6Z"></path></svg></span><span class="zen-task-text">Yapışkan notları köşelerinden sürükleyip boyutlandır</span></div><div class="zen-task" data-checked="false"><span class="zen-checkbox" contenteditable="false" role="checkbox" aria-checked="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.55 17.6C9.16 17.6 8.78 17.45 8.49 17.16L4.44 13.11C3.85 12.52 3.85 11.57 4.44 10.99C5.03 10.4 5.98 10.4 6.56 10.99L9.55 13.98L17.44 6.09C18.03 5.5 18.98 5.5 19.56 6.09C20.15 6.68 20.15 7.63 19.56 8.21L10.61 17.16C10.32 17.45 9.94 17.6 9.55 17.6Z"></path></svg></span><span class="zen-task-text">Kod kutusu ekleyip sağ üstünden tek tıkla kopyala</span></div><div class="zen-code-block" data-lang="html" contenteditable="false" data-hydrated="1"><div class="zen-code-header" contenteditable="false"><div class="zen-code-left"><div class="zen-code-dots" aria-hidden="true"><span style="background:#f5a8b8"></span><span style="background:#f7e396"></span><span style="background:#a7e4ce"></span></div><select class="zen-code-lang" aria-label="Kod dili"><option value="text">Metin</option><option value="html">HTML</option><option value="css">CSS</option><option value="javascript" selected="">JavaScript</option><option value="typescript">TypeScript</option><option value="python">Python</option><option value="json">JSON</option><option value="sql">SQL</option><option value="bash">Bash / Terminal</option><option value="c">C</option><option value="cpp">C++</option><option value="csharp">C#</option><option value="java">Java</option><option value="go">Go</option><option value="rust">Rust</option><option value="php">PHP</option><option value="swift">Swift</option><option value="kotlin">Kotlin</option><option value="yaml">YAML</option><option value="markdown">Markdown</option></select></div><div class="zen-code-actions"><button type="button" class="zen-code-copy-btn" title="Kodu kopyala"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3.5C7.07 3.5 5.5 5.07 5.5 7V15C5.5 16.93 7.07 18.5 9 18.5H15C16.93 18.5 18.5 16.93 18.5 15V7C18.5 5.07 16.93 3.5 15 3.5H9ZM8 7C8 6.45 8.45 6 9 6H15C15.55 6 16 6.45 16 7V15C16 15.55 15.55 16 15 16H9C8.45 16 8 15.55 8 15V7Z" fill-rule="evenodd"></path><path d="M3.5 8.5C3.5 7.95 3.95 7.5 4.5 7.5V16.5C4.5 18.43 6.07 20 8 20H14.5C14.5 20.55 14.05 21 13.5 21H7C5.07 21 3.5 19.43 3.5 17.5V8.5Z" opacity="0.6"></path></svg><span>Kopyala</span></button><button type="button" class="zen-code-del-btn" title="Kod kutusunu sil"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M6.4 6.4C6.95 5.85 7.84 5.85 8.38 6.4L12 10.02L15.62 6.4C16.16 5.85 17.05 5.85 17.6 6.4C18.15 6.95 18.15 7.84 17.6 8.38L13.98 12L17.6 15.62C18.15 16.16 18.15 17.05 17.6 17.6C17.05 18.15 16.16 18.15 15.62 17.6L12 13.98L8.38 17.6C7.84 18.15 6.95 18.15 6.4 17.6C5.85 17.05 5.85 16.16 6.4 15.62L10.02 12L6.4 8.38C5.85 7.84 5.85 6.95 6.4 6.4Z"></path></svg></button></div></div><div class="zen-code-body"><div class="zen-code-lines" aria-hidden="true" style="min-height: 92px;">1
 2
 3</div><textarea class="zen-code-input" rows="2" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Kodunu buraya yaz veya yapıştır…" style="height: 92px;"></textarea></div></div><p>Kısayollar: <mark style="background: rgba(255, 184, 0, 0.22); color: #ffb800;">Ctrl+Z / Ctrl+Y</mark> geri-ileri, <mark style="background: rgba(168, 212, 245, 0.24); color: #a8d4f5;">Ctrl+K</mark> bağlantı, <mark style="background: rgba(167, 228, 206, 0.24); color: #a7e4ce;">Ctrl+Alt+C</mark> kod kutusu, <mark style="background: rgba(207, 194, 245, 0.24); color: #cfc2f5;">Ctrl+\</mark> odak modu.</p><p><br></p><p><br></p></div>
         </div>
@@ -2417,8 +2426,17 @@
       }
 
       /* =================================================================
-         6. SATIR BAŞI BOŞLUK TEMİZLEME (KOD KUTUSUNA DOKUNMADAN)
+         6. SATIR BAŞI BOŞLUK VE BOZUK MARKLAMA TEMİZLEME (KOD KUTUSUNA DOKUNMADAN)
          ================================================================= */
+      const INVISIBLE_CHARS_RE   = /[\u200B-\u200F\u2060\uFEFF]/g;
+      const LEADING_INVISIBLE_RE = /^[\u200B-\u200F\u2060\uFEFF\t\r\n\v\f]+/;
+      const LEADING_ALL_WS_RE    = /^[ \u00A0\t\r\n\v\f\u1680\u2000-\u200F\u2028\u2029\u202F\u205F\u2060\u3000\uFEFF]+/;
+      const PURE_WS_OR_INV_RE    = /^[ \u00A0\t\r\n\v\f\u1680\u2000-\u200F\u2028\u2029\u202F\u205F\u2060\u3000\uFEFF]*$/;
+      const PURE_INVISIBLE_RE    = /^[\u200B-\u200F\u2060\uFEFF]+$/;
+      const BLOCK_SELECTOR       = 'p, div, h1, h2, h3, h4, h5, h6, blockquote, ul, ol, li, hr, .zen-task, .zen-code-block';
+      const INLINE_WRAPPER_SEL   = 'mark, span, b, strong, i, em, u, s, strike, del, font, small, a, sub, sup';
+      const INLINE_WRAPPER_TAGS  = new Set(['MARK', 'SPAN', 'B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE', 'DEL', 'FONT', 'SMALL', 'A', 'SUB', 'SUP']);
+
       function isInsideCodeOrNonEditable(node, stopRoot) {
         let cur = node && node.nodeType === 3 ? node.parentElement : node;
         while (cur && cur !== stopRoot) {
@@ -2437,90 +2455,278 @@
         return false;
       }
 
-      function findFirstEditableTextInBlock(blockEl) {
-        // Blok içindeki ilk görünür metin düğümünü bul (medya ve kod bloklarını atla/dur)
-        const skipWalk = (node) => {
-          for (let cur = node.firstChild; cur; cur = cur.nextSibling) {
+      function isProtectedInlineEl(el) {
+        return (
+          el.classList.contains('zen-checkbox') ||
+          el.classList.contains('zen-task-text') ||
+          el.classList.contains('zen-media-wrap') ||
+          el.classList.contains('zen-file-chip') ||
+          el.classList.contains('zen-resize-handle') ||
+          el.classList.contains('zen-resize-tip') ||
+          el.classList.contains('zen-media-actions') ||
+          el.hasAttribute('data-asset-id') ||
+          el.getAttribute('contenteditable') === 'false'
+        );
+      }
+
+      // Yanlışlıkla blok elemanlarını (<p>, <div>, başlık, liste...) saran <mark>/<span> etiketlerini güvenli biçimde ayır
+      // (Aksi halde HTML5 ayrıştırıcısı yeniden açılışta <p><mark><p>...</p></mark></p> yapısını bölüp en başa boş sarı marklama kutusu bırakır)
+      function unwrapInlineAroundBlocks(rootEl) {
+        let changed = false;
+        const candidates = Array.from(rootEl.querySelectorAll(INLINE_WRAPPER_SEL)).reverse();
+
+        candidates.forEach((inlineEl) => {
+          if (!rootEl.contains(inlineEl)) return;
+          if (isInsideCodeOrNonEditable(inlineEl, rootEl) || isProtectedInlineEl(inlineEl)) return;
+          if (inlineEl.closest('.zen-media-wrap, .zen-file-chip, .zen-checkbox')) return;
+
+          const hasBlockChild = Array.from(inlineEl.children).some((ch) => ch.matches?.(BLOCK_SELECTOR));
+          if (!hasBlockChild) return;
+
+          const parent = inlineEl.parentNode;
+          if (!parent) return;
+
+          Array.from(inlineEl.childNodes).forEach((ch) => {
+            if (ch.nodeType === 1 && ch.matches?.(BLOCK_SELECTOR)) {
+              if (ch.classList.contains('zen-code-block') || ch.classList.contains('zen-media-holder') || ch.tagName === 'HR') {
+                parent.insertBefore(ch, inlineEl);
+                return;
+              }
+              if (['UL', 'OL'].includes(ch.tagName)) {
+                parent.insertBefore(ch, inlineEl);
+                return;
+              }
+              const target = ch.classList.contains('zen-task') ? ch.querySelector('.zen-task-text') : ch;
+              if (target && !PURE_WS_OR_INV_RE.test(target.textContent || '')) {
+                const onlyChild = target.childNodes.length === 1 && target.firstChild.nodeType === 1 ? target.firstChild : null;
+                const alreadySameMark =
+                  inlineEl.tagName === 'MARK' &&
+                  onlyChild &&
+                  onlyChild.tagName === 'MARK' &&
+                  onlyChild.getAttribute('style') === inlineEl.getAttribute('style');
+                if (!alreadySameMark) {
+                  const innerWrap = inlineEl.cloneNode(false);
+                  while (target.firstChild) innerWrap.appendChild(target.firstChild);
+                  target.appendChild(innerWrap);
+                }
+              }
+              parent.insertBefore(ch, inlineEl);
+            } else if (ch.nodeType === 3) {
+              if (!PURE_WS_OR_INV_RE.test(ch.nodeValue)) {
+                const innerWrap = inlineEl.cloneNode(false);
+                innerWrap.appendChild(ch);
+                parent.insertBefore(innerWrap, inlineEl);
+              }
+            } else if (ch.nodeType === 1) {
+              if (ch.tagName === 'BR') {
+                parent.insertBefore(ch, inlineEl);
+              } else {
+                const innerWrap = inlineEl.cloneNode(false);
+                innerWrap.appendChild(ch);
+                parent.insertBefore(innerWrap, inlineEl);
+              }
+            }
+          });
+
+          inlineEl.remove();
+          changed = true;
+        });
+
+        // <p> içine düşmüş blok etiketleri varsa dışarı çıkar
+        Array.from(rootEl.querySelectorAll('p')).forEach((p) => {
+          if (p.classList.contains('zen-media-holder') || isInsideCodeOrNonEditable(p, rootEl)) return;
+          const nestedBlocks = Array.from(p.children).filter((ch) => ch.matches?.(BLOCK_SELECTOR));
+          if (!nestedBlocks.length) return;
+          const refParent = p.parentNode;
+          if (!refParent) return;
+          let insertAfter = p;
+          nestedBlocks.forEach((blk) => {
+            refParent.insertBefore(blk, insertAfter.nextSibling);
+            insertAfter = blk;
+          });
+          if (PURE_WS_OR_INV_RE.test(p.textContent || '') && !p.querySelector('img, br, .zen-file-chip, .zen-media-wrap')) {
+            p.remove();
+          }
+          changed = true;
+        });
+
+        return changed;
+      }
+
+      // Yalnızca <br> ve boşluk barındıran bozuk <mark> etiketlerini dışarı çıkar (sarı boşluk kutusu kalmasın)
+      function unwrapBrOnlyMarks(rootEl) {
+        let changed = false;
+        Array.from(rootEl.querySelectorAll('mark')).reverse().forEach((mark) => {
+          if (!rootEl.contains(mark) || isInsideCodeOrNonEditable(mark, rootEl)) return;
+          if (mark.closest('.zen-media-wrap, .zen-file-chip, .zen-checkbox')) return;
+          const hasOnlyBrAndWs =
+            mark.querySelectorAll('br').length > 0 &&
+            !mark.querySelector('img, .zen-file-chip, .zen-media-wrap, .zen-code-block') &&
+            PURE_WS_OR_INV_RE.test(mark.textContent || '');
+          if (!hasOnlyBrAndWs) return;
+          const parent = mark.parentNode;
+          if (!parent) return;
+          mark.querySelectorAll('br').forEach((br) => parent.insertBefore(br, mark));
+          mark.remove();
+          changed = true;
+        });
+        return changed;
+      }
+
+      // Bir kapsayıcının (kök #editor dahil) başındaki tüm ardışık boşlukları, görünmez karakterleri
+      // ve yalnızca boşluk taşıyan iç içe inline sarmalayıcıları temizler
+      function stripLeadingFromContainer(container, stopRoot, stripLeadingSpaces, isRootLevel) {
+        let changed = false;
+        const pattern = stripLeadingSpaces ? LEADING_ALL_WS_RE : LEADING_INVISIBLE_RE;
+
+        const walk = (parent, atRoot) => {
+          let cur = parent.firstChild;
+          while (cur) {
+            const next = cur.nextSibling;
+
             if (cur.nodeType === 3) {
-              if (cur.nodeValue.length > 0) return cur;
+              if (isInsideCodeOrNonEditable(cur, stopRoot)) return true;
+              const cleaned = cur.nodeValue.replace(pattern, '');
+              if (cleaned !== cur.nodeValue) {
+                cur.nodeValue = cleaned;
+                changed = true;
+              }
+              if (cur.nodeValue.length > 0) return true;
+              cur.remove();
+              changed = true;
+              cur = next;
               continue;
             }
-            if (cur.nodeType !== 1) continue;
+
+            if (cur.nodeType !== 1) {
+              cur = next;
+              continue;
+            }
+
+            if (cur.classList.contains('zen-media-wrap')) {
+              if (cur.dataset.align === 'inline') return true;
+              cur = next;
+              continue;
+            }
+
             if (
-              cur.classList.contains('zen-code-block') ||
               cur.classList.contains('zen-checkbox') ||
               cur.classList.contains('zen-media-actions') ||
               cur.classList.contains('zen-resize-handle') ||
-              cur.classList.contains('zen-resize-tip') ||
-              cur.tagName === 'BR'
+              cur.classList.contains('zen-resize-tip')
             ) {
-              return null;
-            }
-            if (cur.classList.contains('zen-media-wrap')) {
-              // Kayan/blok görselin hemen arkasındaki satır başı boşluğu temizlemek için devam et
-              if (cur.dataset.align === 'inline') return null;
+              cur = next;
               continue;
             }
-            if (cur.classList.contains('zen-file-chip')) return null;
-            if (cur.getAttribute('contenteditable') === 'false') return null;
-            const found = skipWalk(cur);
-            if (found) return found;
+
+            if (
+              cur.classList.contains('zen-code-block') ||
+              cur.classList.contains('zen-file-chip') ||
+              ['PRE', 'CODE', 'TEXTAREA', 'INPUT', 'SELECT', 'HR', 'IMG', 'BR', 'TABLE'].includes(cur.tagName) ||
+              cur.hasAttribute('data-asset-id') ||
+              cur.getAttribute('contenteditable') === 'false'
+            ) {
+              return true;
+            }
+
+            if (INLINE_WRAPPER_TAGS.has(cur.tagName) && !isProtectedInlineEl(cur)) {
+              const hitContent = walk(cur, false);
+              if (!cur.childNodes.length) {
+                cur.remove();
+                changed = true;
+                cur = next;
+                continue;
+              }
+              if (hitContent) return true;
+              cur = next;
+              continue;
+            }
+
+            if (atRoot) return true;
+            return true;
           }
-          return null;
+          return false;
         };
-        return skipWalk(blockEl);
+
+        walk(container, isRootLevel);
+        return changed;
+      }
+
+      // İç içe boş kalmış inline sarmalayıcıları içten dışa (post-order) temizler
+      function removeEmptyInlineWrappers(rootEl) {
+        let changed = false;
+        Array.from(rootEl.querySelectorAll(INLINE_WRAPPER_SEL)).reverse().forEach((el) => {
+          if (!rootEl.contains(el) || isInsideCodeOrNonEditable(el, rootEl) || isProtectedInlineEl(el)) return;
+          if (el.closest('.zen-media-wrap, .zen-file-chip, .zen-checkbox')) return;
+          if (!el.children.length && !el.textContent) {
+            el.remove();
+            changed = true;
+          }
+        });
+        return changed;
       }
 
       function normalizeBlockLeadingWhitespace(rootEl, { stripLeadingSpaces = true, stripEmptyZeroWidth = false } = {}) {
-        if (!rootEl) return;
+        if (!rootEl) return false;
+        let changed = false;
 
-        // 1. Kök içindeki (bloklar arası) salt satır-başı/girinti boşluk düğümlerini kaldır
-        Array.from(rootEl.childNodes).forEach((ch) => {
-          if (ch.nodeType === 3) {
-            if (/^[\s\u00A0\u200B]*$/.test(ch.nodeValue)) {
-              ch.remove();
-            } else if (stripLeadingSpaces) {
-              const cleaned = ch.nodeValue.replace(/^[ \u00A0\t\r\n\u200B]+/, '');
-              if (cleaned !== ch.nodeValue) ch.nodeValue = cleaned;
-            } else {
-              const cleaned = ch.nodeValue.replace(/^[\t\r\n\u200B]+/, '');
-              if (cleaned !== ch.nodeValue) ch.nodeValue = cleaned;
+        // 0. Önce blokları saran bozuk <mark>/<span> etiketlerini ve yalnızca <br> içeren <mark>'ları düzelt
+        if (unwrapInlineAroundBlocks(rootEl)) changed = true;
+        if (unwrapBrOnlyMarks(rootEl)) changed = true;
+
+        // Temizlik öncesi yalnızca boşluk/boş inline içeren (bilinçli <br> taşımayan) blokları takip et
+        const candidateEmptyBlocks = new Set();
+        rootEl.querySelectorAll('p, div, h1, h2, h3, h4, h5, h6, blockquote').forEach((blk) => {
+          if (
+            blk.classList.contains('zen-code-block') ||
+            blk.classList.contains('zen-task') ||
+            blk.classList.contains('zen-media-holder') ||
+            blk.classList.contains('zen-media-actions') ||
+            blk.classList.contains('zen-file-meta') ||
+            isInsideCodeOrNonEditable(blk, rootEl)
+          ) {
+            return;
+          }
+          if (blk.childNodes.length && !blk.querySelector('br, img, .zen-file-chip, .zen-media-wrap, .zen-code-block, .zen-task')) {
+            if (PURE_WS_OR_INV_RE.test(blk.textContent || '')) {
+              candidateEmptyBlocks.add(blk);
             }
           }
         });
 
-        // 2. .zen-task içindeki etiketler arası (checkbox <-> text) HTML girinti boşluklarını kaldır
+        // 1. .zen-task içindeki etiketler arası (checkbox <-> text) HTML girinti boşluklarını kaldır
         rootEl.querySelectorAll('.zen-task').forEach((task) => {
           Array.from(task.childNodes).forEach((ch) => {
-            if (ch.nodeType === 3 && /^[\s\u00A0\u200B]*$/.test(ch.nodeValue)) {
+            if (ch.nodeType === 3 && PURE_WS_OR_INV_RE.test(ch.nodeValue)) {
               ch.remove();
+              changed = true;
             }
           });
         });
 
-        // 3. Yalnızca zero-width space (\u200B) barındıran artık inline sarmalayıcıları temizle
+        // 2. Görünmez karakterleri (\u200B-\u200F, \u2060, \uFEFF) temizle
         if (stripEmptyZeroWidth) {
-          rootEl.querySelectorAll('span, mark').forEach((el) => {
-            if (isInsideCodeOrNonEditable(el, rootEl)) return;
-            if (el.classList.contains('zen-checkbox') || el.classList.contains('zen-task-text') || el.classList.contains('zen-media-wrap') || el.classList.contains('zen-file-chip') || el.classList.contains('zen-resize-handle') || el.classList.contains('zen-resize-tip')) return;
-            if (el.closest('.zen-media-wrap, .zen-file-chip, .zen-checkbox')) return;
-            if (!el.children.length && /^[\u200B]*$/.test(el.textContent || '') && (el.textContent || '').includes('\u200B')) {
-              el.remove();
-            }
-          });
-          // Metin düğümleri içindeki artık \u200B karakterlerini temizle
           const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
           let t = walker.nextNode();
           while (t) {
-            if (!isInsideCodeOrNonEditable(t, rootEl) && t.nodeValue.includes('\u200B')) {
-              t.nodeValue = t.nodeValue.replace(/\u200B/g, '');
+            if (!isInsideCodeOrNonEditable(t, rootEl) && INVISIBLE_CHARS_RE.test(t.nodeValue)) {
+              INVISIBLE_CHARS_RE.lastIndex = 0;
+              t.nodeValue = t.nodeValue.replace(INVISIBLE_CHARS_RE, '');
+              changed = true;
             }
+            INVISIBLE_CHARS_RE.lastIndex = 0;
             t = walker.nextNode();
           }
+          if (removeEmptyInlineWrappers(rootEl)) changed = true;
         }
 
-        // 4. Blok başlarındaki hayalet boşlukları (\r, \n, \t, &nbsp;, satır başı space) temizle
-        const blocks = rootEl.querySelectorAll('p, h1, h2, h3, blockquote, li, .zen-task-text, div');
+        // 3. Kök (#editor) başındaki doğrudan metin / <mark> / <span> boşluklarını temizle
+        if (stripLeadingFromContainer(rootEl, rootEl, stripLeadingSpaces, true)) {
+          changed = true;
+        }
+
+        // 4. Tüm blokların başındaki ardışık hayalet boşlukları ve boş inline etiketleri temizle
+        const blocks = rootEl.querySelectorAll('p, h1, h2, h3, h4, h5, h6, blockquote, li, .zen-task-text, div');
         blocks.forEach((blk) => {
           if (
             blk.classList.contains('zen-code-block') ||
@@ -2532,46 +2738,55 @@
           ) {
             return;
           }
-          // İçinde başka blok seviye öğe barındıran sarmalayıcı div'i atla
           if (blk.tagName === 'DIV' && blk.querySelector(':scope > p, :scope > div, :scope > h1, :scope > h2, :scope > h3, :scope > ul, :scope > ol, :scope > blockquote, :scope > .zen-code-block')) {
             return;
           }
 
-          // Blok içinde kayan/tam genişlik görsel hemen sonrasında gelen artık tek boşluğu her zaman kaldır
+          // Kayan veya tam genişlik görsel hemen sonrasında gelen artık boşluğu temizle
           blk.querySelectorAll(':scope > .zen-media-wrap').forEach((w) => {
             if (w.dataset.align === 'inline') return;
-            const next = w.nextSibling;
-            if (next && next.nodeType === 3) {
-              const cleaned = next.nodeValue.replace(/^[ \u00A0\t\r\n\u200B]+/, '');
-              if (cleaned !== next.nodeValue) next.nodeValue = cleaned;
-              if (!next.nodeValue) next.remove();
+            let next = w.nextSibling;
+            while (next && next.nodeType === 3) {
+              const follow = next.nextSibling;
+              const cleaned = next.nodeValue.replace(LEADING_ALL_WS_RE, '');
+              if (cleaned !== next.nodeValue) {
+                next.nodeValue = cleaned;
+                changed = true;
+              }
+              if (!next.nodeValue) {
+                next.remove();
+                changed = true;
+                next = follow;
+              } else {
+                break;
+              }
             }
           });
 
-          const firstText = findFirstEditableTextInBlock(blk);
-          if (!firstText) return;
-
-          const pattern = stripLeadingSpaces
-            ? /^[ \u00A0\t\r\n\u200B]+/
-            : /^[\t\r\n\u200B]+/;
-
-          const updated = firstText.nodeValue.replace(pattern, '');
-          if (updated !== firstText.nodeValue) {
-            firstText.nodeValue = updated;
+          if (stripLeadingFromContainer(blk, rootEl, stripLeadingSpaces, false)) {
+            changed = true;
           }
         });
 
-        // 5. İçi yalnızca boşluk kalmış ama bir sonraki metni iten boş inline etiketleri temizle (stripLeadingSpaces açıkken)
+        // 5. İç içe boş kalmış tüm inline etiketleri son kez içten dışa temizle
         if (stripEmptyZeroWidth) {
-          rootEl.querySelectorAll('span, mark').forEach((el) => {
-            if (isInsideCodeOrNonEditable(el, rootEl)) return;
-            if (el.closest('.zen-media-wrap, .zen-file-chip, .zen-checkbox')) return;
-            if (el.classList.contains('zen-task-text')) return;
-            if (!el.children.length && !el.textContent && !el.hasAttribute('data-asset-id')) {
-              el.remove();
+          if (removeEmptyInlineWrappers(rootEl)) changed = true;
+
+          // Bozuk/boş marklama veya boşluk temizlendikten sonra içi tamamen boşalan blokları kaldır
+          // (Canlı düzenlemede imlecin içinde olduğu bloğa dokunma)
+          const sel = window.getSelection();
+          const activeNode = (rootEl === editor && sel && sel.rangeCount > 0) ? sel.getRangeAt(0).startContainer : null;
+          candidateEmptyBlocks.forEach((blk) => {
+            if (!rootEl.contains(blk)) return;
+            if (activeNode && blk.contains(activeNode)) return;
+            if (!blk.childNodes.length) {
+              blk.remove();
+              changed = true;
             }
           });
         }
+
+        return changed;
       }
 
       /* =================================================================
@@ -3024,6 +3239,8 @@ h1.title{color:#fff;font-size:2rem;margin:0 0 8px}
 p{margin:0.48em 0}p.zen-media-holder{margin:0;padding:0;height:0;line-height:0;min-height:0}
 ul,ol{display:flow-root;list-style-position:outside;margin:0.5em 0}ul{list-style-type:disc;padding-left:1.6em}ol{list-style-type:decimal;padding-left:1.8em}ul ul,ul ol,ol ul,ol ol{margin:0.24em 0}li{margin:0.24em 0;padding-left:0.15em}li::marker{color:#ffb800;font-weight:600}
 mark{border-radius:0.55em;padding:0.08em 0.36em}
+mark:empty{display:none}
+mark:has(> br:only-child){background:transparent!important;padding:0!important;color:inherit!important}
 a{color:#a8d4f5;text-underline-offset:3px}
 blockquote{display:flow-root;margin:0.95em 0;padding:12px 18px;border-radius:16px;background:rgba(255,255,255,0.04);border-left:4px solid #ffb800;font-style:italic}
 .zen-code-block{margin:1em 0;border-radius:18px;background:#13131a;border:1px solid rgba(255,255,255,0.085);overflow:hidden;clear:both}
@@ -3121,8 +3338,8 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
           const rawLine = lines[i];
           const trimmed = rawLine.trim();
 
-          // Fenced kod bloğu (```lang ... ```)
-          const fenceMatch = trimmed.match(/^```([a-zA-Z0-9+#_-]*)\s*$/);
+          // Fenced kod bloğu
+          const fenceMatch = trimmed.match(/^`{3}([a-zA-Z0-9+#_-]*)\s*$/);
           if (fenceMatch) {
             if (!inCode) {
               closeList();
@@ -3468,7 +3685,7 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
         clone.querySelectorAll('img[data-asset-id]').forEach((img) => {
           img.removeAttribute('src');
         });
-        // Kayıt öncesinde satır başlarındaki hayalet boşlukları temizle (kod kutularına dokunmadan)
+        // Kayıt öncesinde satır başlarındaki hayalet boşlukları ve bozuk marklamaları temizle (kod kutularına dokunmadan)
         normalizeBlockLeadingWhitespace(clone, { stripLeadingSpaces: true, stripEmptyZeroWidth: true });
         return clone.innerHTML;
       }
@@ -3696,7 +3913,15 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
         // Önce kod kutularını ve medyayı yükle, sonra satır başı hayalet boşlukları temizle
         await hydrateMediaAssets();
         hydrateCodeBlocks();
-        normalizeBlockLeadingWhitespace(editor, { stripLeadingSpaces: true, stripEmptyZeroWidth: true });
+        const hadLeadingFix = normalizeBlockLeadingWhitespace(editor, { stripLeadingSpaces: true, stripEmptyZeroWidth: true });
+        if (hadLeadingFix) {
+          // Eski kayıttan kalan boşluk / bozuk sarı marklamayı updatedAt değiştirmeden kalıcı olarak iyileştir
+          const healedHtml = getCleanEditorHtml();
+          if (healedHtml !== (note.content || '')) {
+            note.content = healedHtml;
+            try { await dbPut(STORE_NOTES, note); } catch {}
+          }
+        }
         await renderLegacyAttachments(note);
         renderStickies(note);
         await renderStickers(note);
@@ -3997,7 +4222,7 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
         affectedLis.forEach((li) => {
           const first = li.firstChild;
           if (first && first.nodeType === 3) {
-            const ws = first.nodeValue.match(/^[ \u00A0\t\r\n\u200B]+/);
+            const ws = first.nodeValue.match(LEADING_ALL_WS_RE);
             if (ws) first.deleteData(0, ws[0].length);
             if (!first.nodeValue && li.childNodes.length > 1) first.remove();
           }
@@ -4046,7 +4271,7 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
               touchedBlocks.forEach((blk) => {
                 const first = blk.firstChild;
                 if (first && first.nodeType === 3) {
-                  const ws = first.nodeValue.match(/^[ \u00A0\t\r\n\u200B]+/);
+                  const ws = first.nodeValue.match(LEADING_ALL_WS_RE);
                   if (ws) first.deleteData(0, ws[0].length);
                   if (!first.nodeValue && blk.childNodes.length > 1) first.remove();
                 }
@@ -4109,80 +4334,203 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
         scheduleSave();
       }
 
-      function applySmallText() {
+      function getClosestBlockInEditor(node) {
+        let cur = node && node.nodeType === 3 ? node.parentElement : node;
+        while (cur && cur !== editor) {
+          if (cur.nodeType === 1 && cur.matches?.(BLOCK_SELECTOR)) return cur;
+          cur = cur.parentElement;
+        }
+        return editor;
+      }
+
+      function rangeSpansBlocks(range) {
+        const startBlock = getClosestBlockInEditor(range.startContainer);
+        const endBlock = getClosestBlockInEditor(range.endContainer);
+        if (startBlock !== endBlock) return true;
+        const frag = range.cloneContents();
+        return !!(frag.querySelector && frag.querySelector(BLOCK_SELECTOR));
+      }
+
+      // Range ile metin düğümü [0, length] kesişimini yalnızca START_TO_START kullanarak kesin hesaplar
+      function intersectRangeWithTextNode(range, node) {
+        const len = node.nodeValue.length;
+        if (!len) return null;
+
+        const startPt = document.createRange();
+        startPt.setStart(range.startContainer, range.startOffset);
+        startPt.collapse(true);
+        const endPt = document.createRange();
+        endPt.setStart(range.endContainer, range.endOffset);
+        endPt.collapse(true);
+
+        const nodeStart = document.createRange();
+        nodeStart.setStart(node, 0);
+        nodeStart.collapse(true);
+        const nodeEnd = document.createRange();
+        nodeEnd.setStart(node, len);
+        nodeEnd.collapse(true);
+
+        if (nodeEnd.compareBoundaryPoints(Range.START_TO_START, startPt) <= 0) return null;
+        if (nodeStart.compareBoundaryPoints(Range.START_TO_START, endPt) >= 0) return null;
+
+        const start = (startPt.compareBoundaryPoints(Range.START_TO_START, nodeStart) > 0 && range.startContainer === node)
+          ? range.startOffset
+          : 0;
+        const end = (endPt.compareBoundaryPoints(Range.START_TO_START, nodeEnd) < 0 && range.endContainer === node)
+          ? range.endOffset
+          : len;
+        return start < end ? { node, start, end } : null;
+      }
+
+      function isSlicePureBlockLeadingWs(node, start, end) {
+        const slice = node.nodeValue.slice(start, end);
+        if (!PURE_WS_OR_INV_RE.test(slice)) return false;
+        if (PURE_INVISIBLE_RE.test(slice)) return true;
+
+        const blk = getClosestBlockInEditor(node);
+        const beforeRange = document.createRange();
+        beforeRange.setStart(blk, 0);
+        beforeRange.setEnd(node, start);
+        const beforeText = (beforeRange.toString() || '').replace(INVISIBLE_CHARS_RE, '');
+        const beforeFrag = beforeRange.cloneContents();
+        const hasMediaBefore = !!beforeFrag.querySelector?.('img, .zen-file-chip, .zen-media-wrap[data-align="inline"]');
+        return PURE_WS_OR_INV_RE.test(beforeText) && !hasMediaBefore;
+      }
+
+      // Çoklu blok veya üçlü tıklama seçiminde <p>/<div> içine sızmayan geçerli inline sarmalama
+      function wrapRangeWithInlineTag(createWrapperFn) {
         editor.focus();
         restoreSelection();
         const sel = window.getSelection();
-        if (!sel || sel.rangeCount === 0 || !editor.contains(sel.getRangeAt(0).commonAncestorContainer)) return;
+        if (!sel || sel.rangeCount === 0 || !editor.contains(sel.getRangeAt(0).commonAncestorContainer)) return false;
 
         const range = sel.getRangeAt(0);
+        if (isInsideCodeOrNonEditable(range.commonAncestorContainer, editor)) return false;
+
         if (range.collapsed) {
-          const s = document.createElement('span');
-          s.style.fontSize = '0.84em';
-          s.style.opacity = '0.86';
-          s.innerHTML = '&#8203;';
-          range.insertNode(s);
+          const el = createWrapperFn();
+          el.innerHTML = '&#8203;';
+          range.insertNode(el);
           const nr = document.createRange();
-          nr.setStart(s.firstChild, 1);
+          nr.setStart(el.firstChild, 1);
           nr.collapse(true);
           sel.removeAllRanges();
           sel.addRange(nr);
-        } else {
-          const frag = range.extractContents();
-          const s = document.createElement('span');
-          s.style.fontSize = '0.84em';
-          s.style.opacity = '0.86';
-          s.appendChild(frag);
-          range.insertNode(s);
+        } else if (rangeSpansBlocks(range)) {
+          const slices = [];
+          const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT);
+          let t = walker.nextNode();
+          while (t) {
+            if (!isInsideCodeOrNonEditable(t, editor) && !t.parentElement?.closest?.('.zen-media-wrap, .zen-file-chip, .zen-checkbox')) {
+              const hit = intersectRangeWithTextNode(range, t);
+              if (hit && !isSlicePureBlockLeadingWs(hit.node, hit.start, hit.end)) {
+                const rawSlice = hit.node.nodeValue.slice(hit.start, hit.end);
+                const parentTag = hit.node.parentElement?.tagName;
+                const isInterBlockWs =
+                  PURE_WS_OR_INV_RE.test(rawSlice) &&
+                  (
+                    hit.node.parentElement === editor ||
+                    parentTag === 'UL' ||
+                    parentTag === 'OL' ||
+                    !!hit.node.parentElement?.classList?.contains('zen-task')
+                  );
+                if (!isInterBlockWs) {
+                  slices.push(hit);
+                }
+              }
+            }
+            t = walker.nextNode();
+          }
+
+          if (!slices.length) {
+            saveSelection();
+            return false;
+          }
+
+          const wrappedEls = [];
+          for (let i = slices.length - 1; i >= 0; i--) {
+            const { node, start, end } = slices[i];
+            let target = node;
+            if (end < target.nodeValue.length) target.splitText(end);
+            if (start > 0) target = target.splitText(start);
+            const el = createWrapperFn();
+            target.parentNode.insertBefore(el, target);
+            el.appendChild(target);
+            wrappedEls.push(el);
+          }
+
           const nr = document.createRange();
-          nr.selectNodeContents(s);
+          nr.setStartBefore(wrappedEls[wrappedEls.length - 1]);
+          nr.setEndAfter(wrappedEls[0]);
+          sel.removeAllRanges();
+          sel.addRange(nr);
+        } else {
+          // Satır başındaki tek başına boşluk, görünmez karakter veya yalnızca <br> seçimini sarmalama
+          const preText = range.toString() || '';
+          const preFrag = range.cloneContents();
+          const hasMediaInRange = !!preFrag.querySelector?.('img, .zen-file-chip, .zen-media-wrap');
+          const hasBrInRange = !!preFrag.querySelector?.('br');
+          if (!hasMediaInRange && PURE_WS_OR_INV_RE.test(preText)) {
+            if (hasBrInRange) {
+              saveSelection();
+              return false;
+            }
+            const isInvisibleOnly = !preText.length || PURE_INVISIBLE_RE.test(preText);
+            let atBlockStart = false;
+            if (!isInvisibleOnly && range.startContainer.nodeType === 3) {
+              atBlockStart = isSlicePureBlockLeadingWs(range.startContainer, range.startOffset, Math.min(range.startContainer.nodeValue.length, range.startOffset + preText.length));
+            } else if (!isInvisibleOnly) {
+              const curBlk = getClosestBlockInEditor(range.startContainer);
+              const beforeRange = document.createRange();
+              beforeRange.setStart(curBlk, 0);
+              beforeRange.setEnd(range.startContainer, range.startOffset);
+              const beforeFrag = beforeRange.cloneContents();
+              atBlockStart = PURE_WS_OR_INV_RE.test(beforeRange.toString() || '') && !beforeFrag.querySelector?.('img, .zen-file-chip, .zen-media-wrap[data-align="inline"]');
+            }
+            if (isInvisibleOnly || atBlockStart) {
+              saveSelection();
+              return false;
+            }
+          }
+
+          const frag = range.extractContents();
+          const el = createWrapperFn();
+          el.appendChild(frag);
+          range.insertNode(el);
+          const nr = document.createRange();
+          nr.selectNodeContents(el);
           sel.removeAllRanges();
           sel.addRange(nr);
         }
+
         saveSelection();
+        syncEditorEmptyState();
         pushHistory(true);
         scheduleSave();
+        return true;
+      }
+
+      function applySmallText() {
+        wrapRangeWithInlineTag(() => {
+          const s = document.createElement('span');
+          s.style.fontSize = '0.84em';
+          s.style.opacity = '0.86';
+          return s;
+        });
       }
 
       function applyFontFamily(fontKey) {
         const stack = FONT_OPTIONS[fontKey];
         if (!stack) return;
-
-        editor.focus();
-        restoreSelection();
-        const sel = window.getSelection();
-        if (!sel || sel.rangeCount === 0 || !editor.contains(sel.getRangeAt(0).commonAncestorContainer)) return;
-
-        const range = sel.getRangeAt(0);
-        if (range.collapsed) {
+        const ok = wrapRangeWithInlineTag(() => {
           const span = document.createElement('span');
           span.style.fontFamily = stack;
           span.dataset.fontKey = fontKey;
-          span.innerHTML = '&#8203;';
-          range.insertNode(span);
-          const nr = document.createRange();
-          nr.setStart(span.firstChild, 1);
-          nr.collapse(true);
-          sel.removeAllRanges();
-          sel.addRange(nr);
-        } else {
-          const frag = range.extractContents();
-          const span = document.createElement('span');
-          span.style.fontFamily = stack;
-          span.dataset.fontKey = fontKey;
-          span.appendChild(frag);
-          range.insertNode(span);
-          const nr = document.createRange();
-          nr.selectNodeContents(span);
-          sel.removeAllRanges();
-          sel.addRange(nr);
+          return span;
+        });
+        if (ok) {
+          document.querySelectorAll('.font-pill').forEach((p) => p.classList.toggle('is-active', p.dataset.font === fontKey));
         }
-
-        document.querySelectorAll('.font-pill').forEach((p) => p.classList.toggle('is-active', p.dataset.font === fontKey));
-        saveSelection();
-        syncEditorEmptyState();
-        pushHistory(true);
-        scheduleSave();
       }
 
       function applyTextColor(hex) {
@@ -4194,41 +4542,13 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
       function applyHighlight(hex) {
         currentHlColor = hex;
         hlColorIndicator.style.background = hex;
-        editor.focus();
-        restoreSelection();
-        const sel = window.getSelection();
-        if (!sel || sel.rangeCount === 0 || !editor.contains(sel.getRangeAt(0).commonAncestorContainer)) return;
-
-        const range = sel.getRangeAt(0);
         const bg = hexToRgba(hex, 0.28);
-
-        if (range.collapsed) {
+        wrapRangeWithInlineTag(() => {
           const mark = document.createElement('mark');
           mark.style.background = bg;
           mark.style.color = hex;
-          mark.innerHTML = '&#8203;';
-          range.insertNode(mark);
-          const nr = document.createRange();
-          nr.setStart(mark.firstChild, 1);
-          nr.collapse(true);
-          sel.removeAllRanges();
-          sel.addRange(nr);
-        } else {
-          const frag = range.extractContents();
-          const mark = document.createElement('mark');
-          mark.style.background = bg;
-          mark.style.color = hex;
-          mark.appendChild(frag);
-          range.insertNode(mark);
-          const nr = document.createRange();
-          nr.selectNodeContents(mark);
-          sel.removeAllRanges();
-          sel.addRange(nr);
-        }
-        saveSelection();
-        syncEditorEmptyState();
-        pushHistory(true);
-        scheduleSave();
+          return mark;
+        });
       }
 
       function removeHighlightAtSelection() {
@@ -5060,7 +5380,7 @@ hr{border:none;height:1.5px;background:rgba(255,255,255,0.1);margin:1.4em 0;clea
           autoSizeStickyTextarea(ta);
 
           // Kart gövdesine tıklayınca seçili hale getir ve metin kutusuna odakla
-          card.addEventListener('pointerdown', (e) => {
+          card.addEventListener('pointerdown', () => {
             clearMediaSelection();
             clearStickerSelection();
             clearStickySelection(card);
