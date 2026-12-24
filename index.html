@@ -3120,9 +3120,9 @@
   </div>
 
   <!-- Çıkartma Arka Plan Silme Modalı -->
-  <div id="bgRemoveModal" class="fixed inset-0 z-50 bg-black/[0.76] zen-modal-bg flex items-center justify-center p-4 hidden">
-    <div class="zen-panel zen-pop rounded-[28px] w-full max-w-[700px] p-4 sm:p-5 flex flex-col gap-3 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between gap-2">
+  <div id="bgRemoveModal" class="fixed inset-0 z-50 bg-black/[0.76] zen-modal-bg flex items-center justify-center p-3 sm:p-4 hidden" style="overflow: hidden;">
+    <div class="zen-panel zen-pop rounded-[28px] w-full max-w-[700px] p-4 sm:p-5 flex flex-col gap-3 overflow-y-auto" style="max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px);">
+      <div class="flex items-center justify-between gap-2 shrink-0">
         <div>
           <h3 class="text-[16px] font-semibold text-white">Çıkartma Arka Planı Sil</h3>
           <p class="text-[12px] text-zen-subtle mt-0.5">Kapalı kalan beyaz veya renkli boşluklara tıklayarak da silebilirsin</p>
@@ -3134,11 +3134,11 @@
         </button>
       </div>
 
-      <div class="zen-checker-bg relative w-full h-[320px] sm:h-[360px] rounded-[20px] border border-white/[0.08] flex items-center justify-center overflow-hidden p-3">
-        <canvas id="bgRemoveCanvas" class="max-w-full max-h-full block cursor-crosshair" style="object-fit: contain;" width="800" height="800"></canvas>
+      <div id="bgRemovePreviewWrap" class="zen-checker-bg relative w-full rounded-[20px] border border-white/[0.08] flex items-center justify-center overflow-hidden p-3 shrink-0" style="height: clamp(180px, 42vh, 360px); height: clamp(180px, 42dvh, 360px);">
+        <canvas id="bgRemoveCanvas" class="block cursor-crosshair" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;"></canvas>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 shrink-0">
         <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" id="bgModeEdgeBtn" class="zen-bg-mode-btn is-active">Kenarlardan (Akıllı)</button>
           <button type="button" id="bgModeGlobalBtn" class="zen-bg-mode-btn">Tüm Görselde</button>
@@ -3150,7 +3150,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-[18px] bg-white/[0.04] border border-white/[0.06]">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-[18px] bg-white/[0.04] border border-white/[0.06] shrink-0">
         <label class="flex flex-col gap-1.5 text-[12px] text-zen-muted">
           <span class="flex items-center justify-between">
             <span>Hassasiyet (Tolerans)</span>
@@ -3167,7 +3167,7 @@
         </label>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 shrink-0">
         <button type="button" id="bgRestoreOrigBtn" class="px-3.5 py-2 rounded-full text-[12.5px] font-medium bg-white/[0.06] hover:bg-white/[0.11] text-zen-muted hover:text-white transition-colors cursor-pointer">
           Orijinale Dön
         </button>
@@ -6661,10 +6661,26 @@
           bgToleranceRange.value = '40';
           bgFeatherRange.value = '14';
           bgRemoveModal.classList.remove('hidden');
+          fitBgRemoveCanvas();
           renderBgRemovePreview();
         };
         img.onerror = () => showToast('Görsel okunamadı', { type: 'error' });
         img.src = url;
+      }
+
+      function fitBgRemoveCanvas() {
+        if (!bgEditState) return;
+        const wrap = $('bgRemovePreviewWrap');
+        if (!wrap) return;
+        const style = getComputedStyle(wrap);
+        const padX = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+        const padY = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+        const availW = Math.max(80, wrap.clientWidth - padX);
+        const availH = Math.max(80, wrap.clientHeight - padY);
+        const { w, h } = bgEditState;
+        const scale = Math.min(availW / w, availH / h);
+        bgRemoveCanvas.style.width = `${Math.max(1, Math.floor(w * scale))}px`;
+        bgRemoveCanvas.style.height = `${Math.max(1, Math.floor(h * scale))}px`;
       }
 
       function closeBgRemoveModal() {
@@ -8399,6 +8415,7 @@
         window.addEventListener('resize', () => {
           syncOverlayHeight();
           if (!sketchModal.classList.contains('hidden')) resizeSketchCanvas();
+          if (!bgRemoveModal.classList.contains('hidden')) fitBgRemoveCanvas();
         });
 
         window.addEventListener('beforeunload', () => {
