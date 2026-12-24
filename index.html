@@ -4,6 +4,10 @@
 
 
 
+
+
+
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Notlar</title>
@@ -734,24 +738,15 @@
     }
     #editor::after { content: ""; display: table; clear: both; }
     #editor p {
-      margin: 0.48em 0;
+      margin: 0.4em 0;
       min-height: 1.4em;
       position: relative;
     }
-    /* Tablo veya blok sonrasında oluşan boş satır — kullanıcı fark etsin diye hafif ipucu */
-    #editor p.zen-after-block:hover::after {
-      content: "Nota devam etmek için tıkla ve yaz…";
-      color: rgba(110, 110, 126, 0.45);
-      pointer-events: none;
-      position: absolute;
-      left: 0;
-      top: 0;
-      font-size: 0.94em;
+    #editor p, #editor h1, #editor h2, #editor h3, #editor li, #editor blockquote {
+      word-break: break-word;
+      overflow-wrap: anywhere;
     }
-    #editor p.zen-after-block:focus::after,
-    #editor p.zen-after-block.has-text::after {
-      display: none;
-    }
+    /* Tablo veya blok sonrasında oluşan boş satır ipucu kaldırıldı */
     #editor h1 {
       font-size: 1.72em;
       font-weight: 700;
@@ -823,6 +818,56 @@
       transition: color 0.14s ease, text-decoration-color 0.14s ease;
     }
     #editor a:hover { color: #cbe7fb; text-decoration-color: #cbe7fb; }
+    #linkHoverBar {
+      position: fixed;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px;
+      max-width: min(360px, calc(100vw - 24px));
+      border-radius: 999px;
+      background: rgba(20, 20, 28, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+    #linkHoverBar.hidden { display: none !important; }
+    .zen-link-hover-url {
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 11.5px;
+      color: #a8d4f5;
+      padding: 0 6px 0 8px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .zen-link-hover-url:hover { color: #cbe7fb; text-decoration: underline; }
+    .zen-link-hover-sep { width: 1px; height: 14px; background: rgba(255, 255, 255, 0.13); flex-shrink: 0; }
+    .zen-link-hover-btn {
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e6e6ef;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .zen-link-hover-btn:hover { background: rgba(255, 255, 255, 0.15); color: #ffffff; }
+    .zen-link-hover-btn.is-edit:hover { background: rgba(255, 184, 0, 0.2); border-color: rgba(255, 184, 0, 0.45); color: #ffd978; }
 
     #editor blockquote {
       display: flow-root;
@@ -913,7 +958,7 @@
     .zen-code-block {
       display: flow-root;
       clear: both;
-      margin: 1.05em 0;
+      margin: 0.5em 0 0.85em;
       border-radius: 18px;
       background: #13131a;
       border: 1px solid rgba(255, 255, 255, 0.085);
@@ -1122,7 +1167,7 @@
       position: relative;
       display: flow-root;
       clear: both;
-      margin: 1.35em 0;
+      margin: 0.55em 0 0.9em;
       border-radius: 16px;
       background: #13131a;
       border: 1px solid rgba(255, 255, 255, 0.085);
@@ -1240,7 +1285,8 @@
       padding: 0;
       justify-content: center;
     }
-    .zen-table-action-btn.is-color-open {
+    .zen-table-action-btn.is-color-open,
+    .zen-table-action-btn.is-active {
       background: rgba(255, 184, 0, 0.18);
       border-color: rgba(255, 184, 0, 0.42);
       color: #ffd978;
@@ -1369,6 +1415,9 @@
     .zen-table tbody tr:hover td:not([data-has-bg="1"]) { background: rgba(255, 255, 255, 0.025); }
     .zen-table th:focus, .zen-table td:focus { box-shadow: inset 0 0 0 1.6px rgba(255, 184, 0, 0.58); }
     .zen-table th.is-tbl-target, .zen-table td.is-tbl-target { box-shadow: inset 0 0 0 1.5px rgba(255, 184, 0, 0.65); }
+    .zen-table th[data-align="left"], .zen-table td[data-align="left"] { text-align: left; }
+    .zen-table th[data-align="center"], .zen-table td[data-align="center"] { text-align: center; }
+    .zen-table th[data-align="right"], .zen-table td[data-align="right"] { text-align: right; }
 
     /* Listeler */
     #editor ul, #editor ol { display: flow-root; list-style-position: outside; margin: 0.5em 0; }
@@ -1384,9 +1433,13 @@
       height: 1.5px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.09);
-      margin: 1.4em 0;
+      margin: 0.85em 0;
       clear: both;
     }
+    #editor > .zen-table-wrap:first-child,
+    #editor > .zen-code-block:first-child,
+    #editor > .zen-media-wrap:first-child,
+    #editor > hr:first-child { margin-top: 0; }
 
     /* İnteraktif tikli madde satırı */
     .zen-task {
@@ -1431,8 +1484,8 @@
     .zen-media-wrap {
       position: relative;
       float: left;
-      display: inline-block;
-      margin: 6px 16px 10px 0;
+      display: block;
+      margin: 2px 16px 8px 0;
       border-radius: 18px;
       overflow: visible;
       background: transparent;
@@ -1444,9 +1497,9 @@
       cursor: default;
       transition: opacity 0.15s ease;
     }
-    .zen-media-wrap[data-align="right"] { float: right; margin: 6px 0 10px 16px; }
-    .zen-media-wrap[data-align="inline"] { float: none; display: inline-block; vertical-align: top; margin: 4px 10px 6px 0; }
-    .zen-media-wrap[data-full="true"] { float: none; display: block; width: 100% !important; clear: both; margin: 10px 0 14px; }
+    .zen-media-wrap[data-align="right"] { float: right; display: block; margin: 2px 0 8px 16px; }
+    .zen-media-wrap[data-align="inline"] { float: left; display: block; margin: 2px 14px 8px 0; }
+    .zen-media-wrap[data-full="true"] { float: none; display: block; width: 100% !important; clear: both; margin: 0.5em 0 0.85em; }
     .zen-media-wrap.is-dragging { opacity: 0.45; }
     .zen-media-wrap img {
       display: block;
@@ -2388,15 +2441,15 @@
         </div>
 
         <div id="notesList" class="zen-notes-list">
-            <div class="note-card active" data-note-id="note_my1126z5_p9327w" role="button" tabindex="0">
+            <div class="note-card active" data-note-id="note_my16pqti_ulegy5" role="button" tabindex="0">
               <div class="note-card-head">
-                <span class="note-card-dot" style="background:#f7e396;"></span>
-                <span class="note-card-title">deneme</span>
-                
+                <span class="note-card-dot" style="background:#cfc2f5;"></span>
+                <span class="note-card-title">Hoş Geldin!</span>
+                <svg class="note-card-pin" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3.5C7.67 3.5 7 4.17 7 5C7 5.83 7.67 6.5 8.5 6.5H8.8L8.1 11.4L6.1 13.05C5.72 13.36 5.5 13.83 5.5 14.32V14.5C5.5 15.19 6.06 15.75 6.75 15.75H10.95V19.65C10.95 20.23 11.42 20.7 12 20.7C12.58 20.7 13.05 20.23 13.05 19.65V15.75H17.25C17.94 15.75 18.5 15.19 18.5 14.5V14.32C18.5 13.83 18.28 13.36 17.9 13.05L15.9 11.4L15.2 6.5H15.5C16.33 6.5 17 5.83 17 5C17 4.17 16.33 3.5 15.5 3.5H8.5Z"></path></svg>
               </div>
-              <div class="note-card-preview">hrth gsgg fdfgdBaşlık 1Başlık 2Başlık 3Başlık 3gdfgdg bbdhbdh ggerge</div>
+              <div class="note-card-preview">Sade, hızlı ve tamamen cihazında çalışan kişisel not defterin hazır. Hızlı İpuçları Herh</div>
               <div class="note-card-meta">
-                <span>24 Ara 06:56</span>
+                <span>24 Ara 09:34</span>
                 
               </div>
               
@@ -2450,7 +2503,7 @@
           </button>
 
           <button id="noteColorBtn" type="button" title="Not Pastel Rengi" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/[0.07] transition-colors cursor-pointer">
-            <span id="noteColorDot" class="w-3.5 h-3.5 rounded-full ring-2 ring-white/15" style="background: rgb(247, 227, 150);"></span>
+            <span id="noteColorDot" class="w-3.5 h-3.5 rounded-full ring-2 ring-white/15" style="background: rgb(207, 194, 245);"></span>
           </button>
 
           <div id="saveBadge" title="Kaydediliyor…" aria-label="Kaydedildi" class="flex items-center justify-center w-6 h-6 rounded-full cursor-default">
@@ -2459,7 +2512,7 @@
         </div>
 
         <div class="flex items-center gap-1">
-          <span id="wordCountLabel" class="hidden sm:inline-block text-[11.5px] text-zen-subtle mr-2 tabular-nums">31 kelime</span>
+          <span id="wordCountLabel" class="hidden sm:inline-block text-[11.5px] text-zen-subtle mr-2 tabular-nums">105 kelime</span>
 
           <button id="openFindBtn" type="button" title="Not İçinde Ara (Ctrl+F)" class="tool-btn">
             <svg class="zen-icon-sm" viewBox="0 0 24 24" fill="currentColor">
@@ -2467,7 +2520,7 @@
             </svg>
           </button>
 
-          <button id="pinNoteBtn" type="button" title="Notu Sabitle" class="tool-btn">
+          <button id="pinNoteBtn" type="button" title="Notu Sabitle" class="tool-btn active">
             <svg class="zen-icon-sm" viewBox="0 0 24 24" fill="currentColor">
               <path d="M8.5 3.5C7.67 3.5 7 4.17 7 5C7 5.83 7.67 6.5 8.5 6.5H8.8L8.1 11.4L6.1 13.05C5.72 13.36 5.5 13.83 5.5 14.32V14.5C5.5 15.19 6.06 15.75 6.75 15.75H10.95V19.65C10.95 20.23 11.42 20.7 12 20.7C12.58 20.7 13.05 20.23 13.05 19.65V15.75H17.25C17.94 15.75 18.5 15.19 18.5 14.5V14.32C18.5 13.83 18.28 13.36 17.9 13.05L15.9 11.4L15.2 6.5H15.5C16.33 6.5 17 5.83 17 5C17 4.17 16.33 3.5 15.5 3.5H8.5Z"></path>
             </svg>
@@ -2505,13 +2558,42 @@
       <div id="scrollArea" class="relative flex-1 overflow-y-auto overflow-x-auto px-5 sm:px-10 lg:px-16 pt-2">
         <!-- Sticker ve Yapışkan Not katmanları -->
         <div id="stickerLayer" class="pointer-events-none absolute inset-0 overflow-visible" style="min-height: 900px; height: 1856px;"></div>
-        <div id="stickyLayer" class="pointer-events-none absolute inset-0 overflow-visible" style="min-height: 900px; height: 1856px;"></div>
+        <div id="stickyLayer" class="pointer-events-none absolute inset-0 overflow-visible" style="min-height: 900px; height: 1856px;"><div class="zen-sticky bar-align-right" data-sticky-id="st_my16pqti_fo5cgq" style="left: 520px; top: 120px; width: 206px; background: rgb(247, 227, 150); color: rgb(47, 41, 16); --sticky-rot: 2deg; --ss: 1; --item-z: 12;">
+            <span class="zen-lock-badge" title="Kilitli"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C9.24 2.5 7 4.74 7 7.5V10H6C4.9 10 4 10.9 4 12V19.5C4 20.6 4.9 21.5 6 21.5H18C19.1 21.5 20 20.6 20 19.5V12C20 10.9 19.1 10 18 10H17V7.5C17 4.74 14.76 2.5 12 2.5ZM9.2 7.5C9.2 5.95 10.45 4.7 12 4.7C13.55 4.7 14.8 5.95 14.8 7.5V10H9.2V7.5Z"></path></svg></span>
+            <div class="zen-sticky-tape"></div>
+            <div class="zen-sticky-controls">
+              <div class="zen-sticky-palette"><button type="button" class="zen-sticky-swatch is-active" data-sc="#f7e396" data-tc="#2f2910" title="Güneş" style="background:#f7e396"></button><button type="button" class="zen-sticky-swatch" data-sc="#f8c4a0" data-tc="#352010" title="Şeftali" style="background:#f8c4a0"></button><button type="button" class="zen-sticky-swatch" data-sc="#f5b7c7" data-tc="#351722" title="Gül" style="background:#f5b7c7"></button><button type="button" class="zen-sticky-swatch" data-sc="#cfc2f5" data-tc="#22183b" title="Lavanta" style="background:#cfc2f5"></button><button type="button" class="zen-sticky-swatch" data-sc="#a8d4f5" data-tc="#132638" title="Gök" style="background:#a8d4f5"></button><button type="button" class="zen-sticky-swatch" data-sc="#a7e4ce" data-tc="#132e25" title="Nane" style="background:#a7e4ce"></button><button type="button" class="zen-sticky-swatch" data-sc="#c5dfb3" data-tc="#1d2d14" title="Adaçayı" style="background:#c5dfb3"></button><button type="button" class="zen-sticky-swatch" data-sc="#e8e3d9" data-tc="#2d2820" title="Krem" style="background:#e8e3d9"></button><label class="zen-sticky-custom-color" title="Özel renk"><input type="color" value="#f7e396"></label></div>
+              <div class="zen-sticky-bar">
+                <button type="button" class="zen-sticky-dot-btn" title="Renk paleti" style="background:#f7e396"></button>
+                <span class="zen-sticky-sep"></span>
+                <button type="button" class="zen-sticky-btn" data-st="font" title="El yazısı stili">Aa</button>
+                <button type="button" class="zen-sticky-btn" data-st="rot-l" title="Sola eğ">↺</button>
+                <button type="button" class="zen-sticky-btn" data-st="rot-r" title="Sağa eğ">↻</button>
+                <button type="button" class="zen-sticky-btn" data-st="front" title="Öne getir">▲</button>
+                <button type="button" class="zen-sticky-btn" data-st="back" title="Arkaya gönder">▼</button>
+                <button type="button" class="zen-sticky-btn lock-btn" data-st="lock" title="Kilitle">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C9.24 2.5 7 4.74 7 7.5V10H6C4.9 10 4 10.9 4 12V19.5C4 20.6 4.9 21.5 6 21.5H18C19.1 21.5 20 20.6 20 19.5V12C20 10.9 19.1 10 18 10H17V7.5C17 4.74 14.76 2.5 12 2.5ZM9.2 7.5C9.2 5.95 10.45 4.7 12 4.7C13.55 4.7 14.8 5.95 14.8 7.5V10H9.2V7.5Z"></path></svg>
+                </button>
+                <span class="zen-sticky-sep"></span>
+                <button type="button" class="zen-sticky-btn zen-sticky-del-btn" data-st="del" title="Yapışkan notu sil">×</button>
+              </div>
+            </div>
+            <textarea class="zen-sticky-text font-caveat" placeholder="Bir not bırak…" style="height: 112px;"></textarea>
+            <div class="zen-sticky-resize-edge e"></div>
+            <div class="zen-sticky-resize-edge w"></div>
+            <div class="zen-sticky-resize-edge s"></div>
+            <div class="zen-sticky-resize sw"></div>
+            <div class="zen-sticky-resize se"></div>
+            <div class="zen-sticky-resize scale" title="Orantılı büyüt/küçült">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3H21V10H19V6.4L14.4 11L13 9.6L17.6 5H14V3ZM10 21H3V14H5V17.6L9.6 13L11 14.4L6.4 19H10V21Z"></path></svg>
+            </div>
+          </div></div>
 
         <!-- Tablo & Madde sıralama düşme çizgisi -->
-        <div id="blockDropIndicator" aria-hidden="true" style="top: 391px; left: 717px; width: 780px; display: none;"></div>
+        <div id="blockDropIndicator" aria-hidden="true" style="top: 522px; left: 40px; width: 588px; display: none;"></div>
 
         <!-- Yüzen madde işareti / görev satırı sürükleme tutamacı (Notion stili, HTML'e kaydedilmez) -->
-        <button id="listDragHandle" type="button" title="Sürükleyerek sırala (Alt+↑/↓)" aria-label="Maddeyi sürükleyerek sırala" style="top: 940px; left: 689px;" class="">
+        <button id="listDragHandle" type="button" title="Sürükleyerek sırala (Alt+↑/↓)" aria-label="Maddeyi sürükleyerek sırala" style="top: 192px; left: 22px;" class="">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
             <circle cx="9" cy="6" r="1.8"></circle><circle cx="15" cy="6" r="1.8"></circle>
             <circle cx="9" cy="12" r="1.8"></circle><circle cx="15" cy="12" r="1.8"></circle>
@@ -2532,7 +2614,7 @@
           <textarea id="noteTitle" rows="1" placeholder="Başlıksız not…" spellcheck="true" autocomplete="off" style="height: 44px;"></textarea>
 
           <div class="flex flex-wrap items-center gap-2.5 mt-1.5 mb-5 text-[12px] text-zen-subtle">
-            <span id="noteDateLabel">24 Ara 06:54</span>
+            <span id="noteDateLabel">24 Ara 09:32</span>
             <button id="attachCountBadge" type="button" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-white/[0.05] hover:bg-white/[0.09] text-zen-muted transition-colors cursor-pointer">
               <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M16.5 6.5L8.2 14.8C7.6 15.4 7.6 16.4 8.2 17C8.8 17.6 9.8 17.6 10.4 17L18.7 8.7C20.4 7 20.4 4.2 18.7 2.5C17 0.8 14.2 0.8 12.5 2.5L4.2 10.8C1.5 13.5 1.5 17.9 4.2 20.6C6.9 23.3 11.3 23.3 14 20.6L21.3 13.3C21.9 12.7 21.9 11.7 21.3 11.1C20.7 10.5 19.7 10.5 19.1 11.1L11.8 18.4C10.3 19.9 7.9 19.9 6.4 18.4C4.9 16.9 4.9 14.5 6.4 13L14.7 4.7C15.2 4.2 16 4.2 16.5 4.7C17 5.2 17 6 16.5 6.5Z"></path>
@@ -2543,17 +2625,16 @@
 
           <div id="attachmentsTray" class="hidden flex-wrap gap-2 mb-5"></div>
 
-          <div id="editor" contenteditable="true" spellcheck="true" data-empty="false" data-placeholder="Bir şeyler yazmaya başla, / yazarak blok ekle veya dosya sürükle bırak…"><br><div class="zen-task" data-checked="false">
-          <span class="zen-checkbox" contenteditable="false" role="checkbox" aria-checked="false">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.55 17.6C9.16 17.6 8.78 17.45 8.49 17.16L4.44 13.11C3.85 12.52 3.85 11.57 4.44 10.99C5.03 10.4 5.98 10.4 6.56 10.99L9.55 13.98L17.44 6.09C18.03 5.5 18.98 5.5 19.56 6.09C20.15 6.68 20.15 7.63 19.56 8.21L10.61 17.16C10.32 17.45 9.94 17.6 9.55 17.6Z"></path></svg>
-          </span>
-          <span class="zen-task-text" contenteditable="true">hrth</span>
-        </div><div class="zen-task" data-checked="false">
-          <span class="zen-checkbox" contenteditable="false" role="checkbox" aria-checked="false">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.55 17.6C9.16 17.6 8.78 17.45 8.49 17.16L4.44 13.11C3.85 12.52 3.85 11.57 4.44 10.99C5.03 10.4 5.98 10.4 6.56 10.99L9.55 13.98L17.44 6.09C18.03 5.5 18.98 5.5 19.56 6.09C20.15 6.68 20.15 7.63 19.56 8.21L10.61 17.16C10.32 17.45 9.94 17.6 9.55 17.6Z"></path></svg>
-          </span>
-          <span class="zen-task-text" contenteditable="true">gsgg</span>
-        </div><p class="zen-after-block has-text">fdfgd</p><div class="zen-table-wrap" contenteditable="false"><div class="zen-table-bar" contenteditable="false">
+          <div id="editor" contenteditable="true" spellcheck="true" data-empty="false" data-placeholder="Bir şeyler yazmaya başla, / yazarak blok ekle veya dosya sürükle bırak…">
+            <p>Sade, hızlı ve tamamen cihazında çalışan kişisel not defterin hazır.</p>
+            <h2>Hızlı İpuçları</h2>
+            <ul>
+              <li>Herhangi bir <strong>madde işaretinin</strong> veya görevin solundaki <strong>⋮⋮</strong> tutamacıyla sürükleyerek sırasını değiştirebilirsin.</li>
+              <li>Bir satırda <strong>Alt + ↑ / ↓</strong> tuşlarıyla da hızlıca sıralama yapabilirsin.</li>
+              <li><strong>/</strong> yazarak başlık, görev listesi, kod kutusu veya tablo ekleyebilirsin.</li>
+            </ul>
+            
+            <p class="zen-after-block has-text"><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">kaka</a> <br></p><div class="zen-table-wrap" contenteditable="false"><div class="zen-table-bar" contenteditable="false">
             <div class="zen-table-bar-group">
               <button type="button" class="zen-table-action-btn is-drag" data-tbl-act="drag" title="Tabloyu sürükleyerek taşı">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
@@ -2574,6 +2655,18 @@
             <div class="zen-table-bar-group">
               <button type="button" class="zen-table-action-btn" data-tbl-act="add-col" title="Yeni sütun ekle">+ Sütun</button>
               <button type="button" class="zen-table-action-btn" data-tbl-act="del-col" title="Seçili sütunu sil">− Sütun</button>
+            </div>
+            <span class="zen-table-sep"></span>
+            <div class="zen-table-bar-group" data-tbl-align-group="1">
+              <button type="button" class="zen-table-action-btn is-icon is-active" data-tbl-act="align-left" title="Sola yasla" aria-label="Sola yasla">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
+              </button>
+              <button type="button" class="zen-table-action-btn is-icon" data-tbl-act="align-center" title="Ortala" aria-label="Ortala">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="6" y1="12" x2="18" y2="12"></line><line x1="4.5" y1="18" x2="19.5" y2="18"></line></svg>
+              </button>
+              <button type="button" class="zen-table-action-btn is-icon" data-tbl-act="align-right" title="Sağa yasla" aria-label="Sağa yasla">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="9" y1="12" x2="21" y2="12"></line><line x1="6" y1="18" x2="21" y2="18"></line></svg>
+              </button>
             </div>
             <span class="zen-table-sep"></span>
             <button type="button" class="zen-table-action-btn" data-tbl-act="color-menu" title="Satır, sütun veya hücre rengi">
@@ -2605,19 +2698,38 @@
                 <input type="color" value="#f7e396">
               </label>
             </div>
-          </div><div class="zen-table-scroll"><table class="zen-table" data-col-colors="{}"><thead><tr><th contenteditable="true">Başlık 1</th><th contenteditable="true">Başlık 2</th><th contenteditable="true">Başlık 3</th><th contenteditable="true">Başlık 3</th></tr></thead><tbody><tr><td contenteditable="true"><br></td><td contenteditable="true"><br></td><td contenteditable="true"><br></td><td contenteditable="true"><br></td></tr><tr><td contenteditable="true"><br></td><td contenteditable="true"><br></td><td contenteditable="true"><br></td><td contenteditable="true"><br></td></tr><tr><td contenteditable="true"><br></td><td contenteditable="true"><br></td><td contenteditable="true"><br></td><td contenteditable="true"><br></td></tr><tr><td contenteditable="true"><br></td><td contenteditable="true"><br></td><td contenteditable="true"><br></td><td contenteditable="true"><br></td></tr></tbody></table></div></div><p class="zen-after-block"><br></p><div class="zen-media-wrap" contenteditable="false" data-asset-id="asset_my113gu1_pur689" data-align="left" data-full="false" data-resized="true" style="width: 312px;"><img src="blob:https://62r0e7moyghv8lppivhuqwd6eb9lpjebfe6xnsyypfdki7rl2u-h994388388.scf.usercontent.goog/572af20d-1d82-44f7-8337-e4e91366dc18" alt="xx_91af7565-4277-4b11-bcaf-e1e869d3ccab.webp"><div class="zen-media-actions" contenteditable="false">
+          </div>
+              <div class="zen-table-scroll">
+                <table class="zen-table">
+                  <thead>
+                    <tr><th contenteditable="true">Özellik</th><th contenteditable="true">Kısayol / İpucu</th><th contenteditable="true">Durum</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td contenteditable="true">Tablo taşıma</td><td contenteditable="true">Tablo üstündeki ⋮⋮ tutamacı veya ↑ / ↓</td><td contenteditable="true">Aktif</td></tr>
+                    <tr><td contenteditable="true">Çıkartma arka planı sil</td><td contenteditable="true">Çıkartmaya tıkla → ✨ sihirli değnek</td><td contenteditable="true">Aktif</td></tr>
+                    <tr><td contenteditable="true">Tablo altından devam et</td><td contenteditable="true">Altındaki boş alana tıkla ve yaz</td><td contenteditable="true">Aktif</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          <hr><div class="zen-media-wrap" contenteditable="false" data-asset-id="asset_my16r4kx_mwcdw2" data-align="left" data-full="false" data-resized="true" style="width: 249px;"><img src="blob:https://47miaamgw6rcy1cgqy4rk4f7xnocornpy1idr97m9b8mjhbdfy-h994388388.scf.usercontent.goog/fd9931dd-8035-4bb9-9cb6-0b2652b32557" alt="07040810_1-942bb5-1650x1650.png"><div class="zen-media-actions" contenteditable="false">
             <button type="button" class="zen-media-btn" data-m-act="left" title="Sola yasla">◧</button>
             <button type="button" class="zen-media-btn" data-m-act="inline" title="Satır içi">▣</button>
             <button type="button" class="zen-media-btn" data-m-act="right" title="Sağa yasla">◨</button>
             <button type="button" class="zen-media-btn" data-m-act="full" title="Tam genişlik">↔</button>
             <span class="zen-media-sep"></span>
             <button type="button" class="zen-media-btn zen-media-del" data-m-act="del" title="Sil">×</button>
-          </div><div class="zen-resize-handle se" contenteditable="false"></div><div class="zen-resize-handle sw" contenteditable="false"></div></div><p class="zen-after-block has-text">gdfgdg</p><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p><div class="zen-task" data-checked="false">
+          </div><div class="zen-resize-handle se" contenteditable="false"></div><div class="zen-resize-handle sw" contenteditable="false"></div></div><div class="zen-task" data-checked="false">
           <span class="zen-checkbox" contenteditable="false" role="checkbox" aria-checked="false">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.55 17.6C9.16 17.6 8.78 17.45 8.49 17.16L4.44 13.11C3.85 12.52 3.85 11.57 4.44 10.99C5.03 10.4 5.98 10.4 6.56 10.99L9.55 13.98L17.44 6.09C18.03 5.5 18.98 5.5 19.56 6.09C20.15 6.68 20.15 7.63 19.56 8.21L10.61 17.16C10.32 17.45 9.94 17.6 9.55 17.6Z"></path></svg>
           </span>
-          <span class="zen-task-text" contenteditable="true">bbdhbdh <span data-font-key="rubik" style="font-family: Rubik, Inter, system-ui, sans-serif;"><span data-font-key="rubik" style="font-family: Rubik, Inter, system-ui, sans-serif;"><b>ggerge</b></span></span></span>
-        </div><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p></div>
+          <span class="zen-task-text" contenteditable="true">loııç</span>
+        </div><div class="zen-task" data-checked="false">
+          <span class="zen-checkbox" contenteditable="false" role="checkbox" aria-checked="false">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.55 17.6C9.16 17.6 8.78 17.45 8.49 17.16L4.44 13.11C3.85 12.52 3.85 11.57 4.44 10.99C5.03 10.4 5.98 10.4 6.56 10.99L9.55 13.98L17.44 6.09C18.03 5.5 18.98 5.5 19.56 6.09C20.15 6.68 20.15 7.63 19.56 8.21L10.61 17.16C10.32 17.45 9.94 17.6 9.55 17.6Z"></path></svg>
+          </span>
+          <span class="zen-task-text" contenteditable="true">oluı</span>
+        </div><p class="zen-after-block"><br></p><p class="zen-after-block"><br></p></div>
         </div>
       </div>
 
@@ -2832,7 +2944,7 @@
   </div>
 
   <!-- 4. Liste Türleri -->
-  <div id="listPop" class="fixed z-[35] zen-panel zen-pop rounded-[20px] p-1.5 w-[216px] hidden" style="left: 1169px; top: 1187px;">
+  <div id="listPop" class="fixed z-[35] zen-panel zen-pop rounded-[20px] p-1.5 w-[216px] hidden" style="left: 428px; top: 649px;">
     <button type="button" data-list="ul" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] text-[#eeeef5] hover:bg-white/[0.075] transition-colors cursor-pointer">
       <span class="w-5 text-center text-[#ffb800] font-bold">•</span> Noktalı Liste
     </button>
@@ -2902,7 +3014,7 @@
   </div>
 
   <!-- 8. Seçili Metin Üstünde Hızlı Biçimlendirme Balonu -->
-  <div id="selectionBubble" class="fixed z-[36] zen-panel zen-pop rounded-full px-1.5 py-1 flex items-center gap-0.5 hidden" style="left: 951px; top: 921px;">
+  <div id="selectionBubble" class="fixed z-[36] zen-panel zen-pop rounded-full px-1.5 py-1 flex items-center gap-0.5 hidden" style="left: 561px; top: 79px;">
     <button type="button" data-bubble="bold" class="w-7 h-7 rounded-full text-[12.5px] font-bold text-white hover:bg-white/[0.12] transition-colors cursor-pointer">B</button>
     <button type="button" data-bubble="italic" class="w-7 h-7 rounded-full text-[12.5px] italic font-serif text-white hover:bg-white/[0.12] transition-colors cursor-pointer">I</button>
     <button type="button" data-bubble="underline" class="w-7 h-7 rounded-full text-[12.5px] underline underline-offset-4 text-white hover:bg-white/[0.12] transition-colors cursor-pointer">U</button>
@@ -2931,7 +3043,20 @@
        =================================================================== -->
 
   <!-- Bağlantı Ekle / Düzenle Modalı -->
-  <div id="linkModal" class="hidden fixed inset-0 z-50 bg-black/[0.68] zen-modal-bg flex items-center justify-center p-4">
+  <div id="linkHoverBar" class="hidden" role="toolbar" aria-label="Bağlantı işlemleri" style="top: 339px; left: 318px;">
+    <a id="linkHoverUrl" class="zen-link-hover-url" href="https://youtube.com" target="_blank" rel="noopener noreferrer" title="https://youtube.com">youtube.com</a>
+    <span class="zen-link-hover-sep"></span>
+    <button type="button" id="linkHoverOpenBtn" class="zen-link-hover-btn" title="Yeni sekmede aç">
+      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+      <span>Aç</span>
+    </button>
+    <button type="button" id="linkHoverEditBtn" class="zen-link-hover-btn is-edit" title="Bağlantıyı düzenle">
+      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+      <span>Düzenle</span>
+    </button>
+  </div>
+
+  <div id="linkModal" class="fixed inset-0 z-50 bg-black/[0.68] zen-modal-bg flex items-center justify-center p-4 hidden">
     <div class="zen-panel zen-pop rounded-[26px] w-full max-w-[400px] p-5">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-[16px] font-semibold text-white">Bağlantı Ekle</h3>
@@ -2954,9 +3079,9 @@
       </div>
 
       <div class="flex items-center justify-end gap-2 mt-5">
-        <button type="button" id="removeLinkBtn" class="hidden mr-auto px-3 py-2 rounded-full text-[12.5px] font-medium text-[#f5a8b8] hover:bg-[#f5a8b8]/15 transition-colors cursor-pointer">Kaldır</button>
+        <button type="button" id="removeLinkBtn" class="mr-auto px-3 py-2 rounded-full text-[12.5px] font-medium text-[#f5a8b8] hover:bg-[#f5a8b8]/15 transition-colors cursor-pointer">Kaldır</button>
         <button type="button" id="cancelLinkBtn" class="px-4 py-2 rounded-full text-[13px] text-zen-muted hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer">İptal</button>
-        <button type="button" id="saveLinkBtn" class="px-5 py-2 rounded-full text-[13px] font-semibold bg-[#ffb800] hover:bg-[#ffca38] text-[#0e0e12] transition-colors cursor-pointer">Ekle</button>
+        <button type="button" id="saveLinkBtn" class="px-5 py-2 rounded-full text-[13px] font-semibold bg-[#ffb800] hover:bg-[#ffca38] text-[#0e0e12] transition-colors cursor-pointer">Güncelle</button>
       </div>
     </div>
   </div>
@@ -4523,12 +4648,18 @@
         const trailingP = makeAfterBlockParagraph();
         const curBlock = getCurrentTopLevelBlock();
         if (curBlock && curBlock.parentElement === editorEl) {
-          const isEmptyP = curBlock.tagName === 'P' &&
-                           !(curBlock.textContent || '').trim() &&
-                           !curBlock.querySelector('img, .zen-media-wrap, .zen-file-chip');
-          if (isEmptyP) curBlock.replaceWith(node, trailingP);
+          const isPlainBlock = curBlock.tagName === 'P' ||
+                               (curBlock.tagName === 'DIV' && curBlock.classList.length === 0);
+          const isEmptyBlock = isPlainBlock &&
+                               !(curBlock.textContent || '').trim() &&
+                               !curBlock.querySelector('img, .zen-media-wrap, .zen-file-chip, .zen-table-wrap, .zen-code-block');
+          if (isEmptyBlock) curBlock.replaceWith(node, trailingP);
           else curBlock.after(node, trailingP);
         } else {
+          // Başta yalnızca gereksiz boş <br> varsa temizle
+          while (editorEl.firstChild && editorEl.firstChild.nodeName === 'BR') {
+            editorEl.firstChild.remove();
+          }
           editorEl.appendChild(node);
           editorEl.appendChild(trailingP);
         }
@@ -5169,6 +5300,18 @@
               <button type="button" class="zen-table-action-btn" data-tbl-act="del-col" title="Seçili sütunu sil">− Sütun</button>
             </div>
             <span class="zen-table-sep"></span>
+            <div class="zen-table-bar-group" data-tbl-align-group="1">
+              <button type="button" class="zen-table-action-btn is-icon" data-tbl-act="align-left" title="Sola yasla" aria-label="Sola yasla">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+              </button>
+              <button type="button" class="zen-table-action-btn is-icon" data-tbl-act="align-center" title="Ortala" aria-label="Ortala">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4.5" y1="18" x2="19.5" y2="18"/></svg>
+              </button>
+              <button type="button" class="zen-table-action-btn is-icon" data-tbl-act="align-right" title="Sağa yasla" aria-label="Sağa yasla">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+              </button>
+            </div>
+            <span class="zen-table-sep"></span>
             <button type="button" class="zen-table-action-btn" data-tbl-act="color-menu" title="Satır, sütun veya hücre rengi">
               <span class="zen-table-color-dot" aria-hidden="true"></span>
               <span>Renk</span>
@@ -5218,8 +5361,40 @@
         if (boundTables.has(wrap)) return;
         boundTables.add(wrap);
 
+        // Eski kayıtlardan gelen tablo araç çubuğuna hizalama tuşlarını ekle
+        if (!bar.querySelector('[data-tbl-align-group]')) {
+          const colorBtn = bar.querySelector('[data-tbl-act="color-menu"]');
+          const sepBeforeColor = colorBtn?.previousElementSibling;
+          const alignTpl = document.createElement('div');
+          alignTpl.innerHTML = `<span class="zen-table-sep"></span>
+            <div class="zen-table-bar-group" data-tbl-align-group="1">
+              <button type="button" class="zen-table-action-btn is-icon" data-tbl-act="align-left" title="Sola yasla" aria-label="Sola yasla">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+              </button>
+              <button type="button" class="zen-table-action-btn is-icon" data-tbl-act="align-center" title="Ortala" aria-label="Ortala">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4.5" y1="18" x2="19.5" y2="18"/></svg>
+              </button>
+              <button type="button" class="zen-table-action-btn is-icon" data-tbl-act="align-right" title="Sağa yasla" aria-label="Sağa yasla">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+              </button>
+            </div>`;
+          if (sepBeforeColor) {
+            while (alignTpl.firstChild) bar.insertBefore(alignTpl.firstChild, sepBeforeColor);
+          } else {
+            while (alignTpl.firstChild) bar.appendChild(alignTpl.firstChild);
+          }
+        }
+
         let activeCell = table.querySelector('th, td');
         let colorMode = 'row';
+
+        const syncAlignButtons = () => {
+          const curAlign = activeCell?.dataset.align || activeCell?.style.textAlign || 'left';
+          ['left', 'center', 'right'].forEach(al => {
+            const b = bar.querySelector(`[data-tbl-act="align-${al}"]`);
+            if (b) b.classList.toggle('is-active', curAlign === al);
+          });
+        };
 
         const getAllRows = () => Array.from(table.querySelectorAll('tr'));
         const getCellPos = (cell) => {
@@ -5259,6 +5434,7 @@
           cell.addEventListener('mousedown', () => {
             activeCell = cell;
             highlightTargetCells();
+            syncAlignButtons();
           });
           cell.addEventListener('input', () => {
             scheduleSave();
@@ -5349,10 +5525,15 @@
         };
 
         table.querySelectorAll('th, td').forEach(bindCell);
+        syncAlignButtons();
         wrap.addEventListener('pointerenter', () => updateTableBarPosition(wrap));
 
         const dragBtn = bar.querySelector('[data-tbl-act="drag"]');
         dragBtn?.addEventListener('pointerdown', (e) => startTableDrag(e, wrap));
+
+        bar.addEventListener('mousedown', (e) => {
+          if (e.target.closest('[data-tbl-act^="align-"]')) e.preventDefault();
+        });
 
         bar.addEventListener('click', (e) => {
           const btn = e.target.closest('[data-tbl-act]');
@@ -5364,6 +5545,17 @@
 
           if (act === 'move-up') { moveTableStep(wrap, -1); return; }
           if (act === 'move-down') { moveTableStep(wrap, 1); return; }
+          if (act === 'align-left' || act === 'align-center' || act === 'align-right') {
+            const align = act.replace('align-', '');
+            if (activeCell && table.contains(activeCell)) {
+              activeCell.dataset.align = align;
+              activeCell.style.textAlign = align;
+              syncAlignButtons();
+              scheduleSave();
+              pushHistoryState(true);
+            }
+            return;
+          }
 
           if (act === 'add-row') {
             const tbody = table.querySelector('tbody') || table.appendChild(document.createElement('tbody'));
@@ -6485,6 +6677,7 @@
          ================================================================= */
       function openLinkModal(anchor = null) {
         if (isReadOnlyMode()) return;
+        hideLinkHoverBarNow();
         saveSelection();
         editingAnchorEl = anchor;
         if (anchor) {
@@ -7583,15 +7776,101 @@
           }
           const a = e.target.closest('a');
           if (a) {
-            if (e.ctrlKey || e.metaKey || isReadOnlyMode()) {
-              e.preventDefault();
-              window.open(a.href, '_blank', 'noopener,noreferrer');
-            } else if (e.detail === 2) {
+            if (e.detail === 2 && !isReadOnlyMode()) {
               e.preventDefault();
               openLinkModal(a);
+            } else {
+              const sel = window.getSelection();
+              const hasSelection = sel && !sel.isCollapsed;
+              if (!hasSelection) {
+                e.preventDefault();
+                const rawHref = a.getAttribute('href') || a.href || '';
+                const targetUrl = (typeof normalizeUrl === 'function' ? normalizeUrl(rawHref) : '') || a.href;
+                if (targetUrl) window.open(targetUrl, '_blank', 'noopener,noreferrer');
+              }
             }
           }
         });
+
+        /* Bağlantı üzerine gelince aç & düzenle çubuğu */
+        const linkHoverBar = $('linkHoverBar');
+        const linkHoverUrl = $('linkHoverUrl');
+        const linkHoverOpenBtn = $('linkHoverOpenBtn');
+        const linkHoverEditBtn = $('linkHoverEditBtn');
+        let hoveredAnchor = null;
+        let linkHoverHideTimer = null;
+
+        function hideLinkHoverBarNow() {
+          clearTimeout(linkHoverHideTimer);
+          linkHoverHideTimer = null;
+          hoveredAnchor = null;
+          linkHoverBar?.classList.add('hidden');
+        }
+        window.hideLinkHoverBarNow = hideLinkHoverBarNow;
+
+        function scheduleHideLinkHoverBar() {
+          clearTimeout(linkHoverHideTimer);
+          linkHoverHideTimer = setTimeout(() => {
+            hoveredAnchor = null;
+            linkHoverBar?.classList.add('hidden');
+          }, 220);
+        }
+
+        function showLinkHoverBar(anchor) {
+          if (!linkHoverBar || !anchor) return;
+          clearTimeout(linkHoverHideTimer);
+          hoveredAnchor = anchor;
+          const rawHref = anchor.getAttribute('href') || anchor.href || '';
+          const targetUrl = (typeof normalizeUrl === 'function' ? normalizeUrl(rawHref) : '') || anchor.href || '';
+          const displayLabel = rawHref.replace(/^https?:\/\//i, '').replace(/\/$/, '') || targetUrl;
+          linkHoverUrl.textContent = displayLabel;
+          linkHoverUrl.href = targetUrl || '#';
+          linkHoverUrl.title = targetUrl;
+          linkHoverEditBtn.classList.toggle('hidden', isReadOnlyMode());
+          linkHoverBar.classList.remove('hidden');
+
+          const aRect = anchor.getBoundingClientRect();
+          const bRect = linkHoverBar.getBoundingClientRect();
+          let top = aRect.top - bRect.height - 8;
+          if (top < 8) top = aRect.bottom + 8;
+          let left = aRect.left;
+          if (left + bRect.width > window.innerWidth - 12) {
+            left = Math.max(12, window.innerWidth - bRect.width - 12);
+          }
+          linkHoverBar.style.top = `${Math.round(top)}px`;
+          linkHoverBar.style.left = `${Math.round(left)}px`;
+        }
+
+        editorEl.addEventListener('mouseover', (e) => {
+          const a = e.target.closest('a');
+          if (a && editorEl.contains(a)) showLinkHoverBar(a);
+        });
+        editorEl.addEventListener('mouseout', (e) => {
+          const a = e.target.closest('a');
+          if (!a) return;
+          const related = e.relatedTarget;
+          if (related && (a.contains(related) || linkHoverBar?.contains(related))) return;
+          scheduleHideLinkHoverBar();
+        });
+        linkHoverBar?.addEventListener('mouseenter', () => clearTimeout(linkHoverHideTimer));
+        linkHoverBar?.addEventListener('mouseleave', () => scheduleHideLinkHoverBar());
+        linkHoverOpenBtn?.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!hoveredAnchor) return;
+          const rawHref = hoveredAnchor.getAttribute('href') || hoveredAnchor.href || '';
+          const targetUrl = (typeof normalizeUrl === 'function' ? normalizeUrl(rawHref) : '') || hoveredAnchor.href;
+          if (targetUrl) window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        });
+        linkHoverEditBtn?.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const target = hoveredAnchor;
+          if (target) openLinkModal(target);
+        });
+        scrollArea?.addEventListener('scroll', () => {
+          if (hoveredAnchor) hideLinkHoverBarNow();
+        }, { passive: true });
 
         // Editör girdi ve yapıştırma (screenshot Ctrl+V destekli)
         editorEl.addEventListener('beforeinput', (e) => {
