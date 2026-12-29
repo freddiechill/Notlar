@@ -3894,10 +3894,16 @@
         return new Promise((resolve) => {
           if (!db) { resolve(false); return; }
           try {
-            const tx = db.transaction(storeName, 'readwrite');
+            let tx;
+            try {
+              tx = db.transaction(storeName, 'readwrite', { durability: 'strict' });
+            } catch {
+              tx = db.transaction(storeName, 'readwrite');
+            }
             tx.objectStore(storeName).put(value);
             tx.oncomplete = () => resolve(true);
             tx.onerror = () => resolve(false);
+            tx.onabort = () => resolve(false);
           } catch { resolve(false); }
         });
       }
