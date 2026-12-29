@@ -7730,6 +7730,7 @@
         customNoteColorInput?.addEventListener('change', (e) => {
           applyNoteColor(e.target.value, false);
           renderNotesList();
+          if ((colorTargetNoteId || activeNoteId) === activeNoteId) flushSave();
         });
 
         sketchColors.innerHTML = ['#f2f2f7', '#f7e396', '#f8c4a0', '#f5b7c7', '#cfc2f5', '#a8d4f5', '#a7e4ce', '#ffb800'].map((hex, i) =>
@@ -8615,12 +8616,15 @@
         db = await openDatabase();
         notes = await dbGetAll('notes');
 
-        // Renk yedeği geri yükleme
+        // Renk yedeği geri yükleme (localStorage senkron olduğu için en güncel rengi koru)
         const colorBackup = readColorBackup();
-        notes.forEach(n => {
-          if (!n.color && colorBackup[n.id]) n.color = colorBackup[n.id];
+        for (const n of notes) {
+          if (colorBackup[n.id] && colorBackup[n.id] !== n.color) {
+            n.color = colorBackup[n.id];
+            await dbPut('notes', n);
+          }
           if (!n.color) n.color = '#cfc2f5';
-        });
+        }
 
         await purgeExpiredTrashNotes();
 
