@@ -7702,17 +7702,23 @@
         hlWrap.querySelector('#customHlColorInput').addEventListener('input', e => applyHighlight(e.target.value));
 
         const noteWrap = $('noteSwatches');
-        const applyNoteColor = (hex, closePop = true) => {
+        const applyNoteColor = async (hex, closePop = true) => {
+          const normalizedHex = String(hex || '').trim().toLowerCase();
+          if (!/^#[0-9a-f]{6}$/i.test(normalizedHex)) return;
           const targetId = colorTargetNoteId || activeNoteId;
           const note = notes.find(n => n.id === targetId);
           if (!note) return;
-          note.color = hex;
-          if (noteColorDot && note.id === activeNoteId) noteColorDot.style.background = note.color;
-          persistColorBackup();
-          dbPut('notes', note);
-          if (note.id === activeNoteId) scheduleSave();
+          note.color = normalizedHex;
+          if (noteColorDot && note.id === activeNoteId) noteColorDot.style.background = normalizedHex;
           const liveDot = notesList.querySelector(`[data-color-note-id="${note.id}"]`);
-          if (liveDot) liveDot.style.background = hex;
+          if (liveDot) liveDot.style.background = normalizedHex;
+          // 1) Senkron localStorage yedeğini hemen güncelle
+          persistColorBackup();
+          // 2) IndexedDB'ye hemen yaz ve kaydetme göstergesini güncelle
+          setSaveState('saving');
+          const ok = await dbPut('notes', { ...note, color: normalizedHex });
+          setSaveState(ok || !db ? 'saved' : 'error');
+          if (note.id === activeNoteId) scheduleSave();
           if (closePop) {
             colorTargetNoteId = null;
             renderNotesList();
@@ -8551,6 +8557,18 @@
           snapshotCurrentNote();
           persistColorBackup();
         });
+        window.addEventListener('pagehide', () => {
+          snapshotCurrentNote();
+          persistColorBackup();
+          flushSave();
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden') {
+            snapshotCurrentNote();
+            persistColorBackup();
+            flushSave();
+          }
+        });
       }
 
       /* =================================================================
@@ -8619,12 +8637,14 @@
         // Renk yedeği geri yükleme (localStorage senkron olduğu için en güncel rengi koru)
         const colorBackup = readColorBackup();
         for (const n of notes) {
-          if (colorBackup[n.id] && colorBackup[n.id] !== n.color) {
-            n.color = colorBackup[n.id];
+          const backedColor = colorBackup[n.id];
+          if (backedColor && /^#[0-9a-f]{6}$/i.test(backedColor) && backedColor !== n.color) {
+            n.color = backedColor;
             await dbPut('notes', n);
           }
           if (!n.color) n.color = '#cfc2f5';
         }
+        persistColorBackup();
 
         await purgeExpiredTrashNotes();
 
